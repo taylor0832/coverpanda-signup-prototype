@@ -12,6 +12,10 @@
     /* Warm canvas system — "Family" feel */
     --bg: #fbfaf9;            /* warm canvas, never pure white */
     --panel: #f8f7f4;         /* parchment / recessed panel */
+    /* Round 13 · mirror moment: customer-brand accents. Defaults match the
+       surfaces they replace, so nothing shifts until pullFromUrl() rebrands. */
+    --brand: #121212;
+    --brand-soft: #f8f7f4;
     --stone: #f2f0ed;         /* stone tint — secondary btn, dividers */
     --border: #ece8e2;        /* warm hairline divider */
     --card: #ffffff;          /* white card faces (inset stone border) */
@@ -350,7 +354,7 @@
   .app__side { border-right: 1px solid var(--border); padding: 22px 16px; background: #fcfcfc; }
   .app__side .logo { padding: 4px 8px 22px; }
   .ws-switch { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 18px; cursor: pointer; }
-  .ws-switch .av { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .ws-switch .av { width: 26px; height: 26px; border-radius: 7px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
   .ws-switch .nm { font-size: 13.5px; font-weight: 600; flex: 1; }
   .ws-switch .cv { color: var(--muted-2); font-size: 12px; }
   .nav-item { display: flex; align-items: center; gap: 11px; padding: 9px 11px; border-radius: 9px; font-size: 13.5px; color: var(--ink-soft); cursor: pointer; font-weight: 500; }
@@ -570,6 +574,15 @@
   .hub-sec .hs-t { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--ink-soft); }
   .hub-sec .hs-d { font-size: 12.5px; color: var(--muted); flex: 1; }
   .hub-sec .hs-fdd { font-size: 12px; color: var(--muted); background: var(--stone); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+  .predone { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .pd-row { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 13px; }
+  .pd-row .ck { color: var(--green); font-weight: 700; }
+  .pd-by { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #137a40; background: var(--green-soft); padding: 2px 7px; border-radius: 999px; }
+  .inv-line { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .inv-total { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); padding-top: 10px; font-variant-numeric: tabular-nums; }
+  .advbar { background: var(--blue-soft); border: 1px solid #cfe5fb; border-radius: 12px; padding: 12px 15px; font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .advbar span { color: var(--muted); font-size: 12.5px; }
+  .agent-card.day2 { border-color: #eedcb8; background: linear-gradient(180deg, #fff, var(--amber-soft)); }
 
   /* Journey cards — the select-your-journey spine */
   .journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
@@ -580,7 +593,7 @@
   .journey-card.start { border-color: var(--ink); box-shadow: var(--shadow-card); }
   .journey-card.done { border-color: var(--green); }
   .jc-top { display: flex; align-items: center; gap: 12px; }
-  .jc-ic { width: 42px; height: 42px; border-radius: 12px; background: var(--panel); display: grid; place-items: center; font-size: 21px; flex: none; }
+  .jc-ic { width: 42px; height: 42px; border-radius: 12px; background: var(--brand-soft); display: grid; place-items: center; font-size: 21px; flex: none; }
   .jc-title { font-size: 16px; font-weight: 700; color: var(--ink-soft); letter-spacing: -.01em; }
   .jc-badge { position: absolute; top: -10px; left: 18px; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
   .jc-badge.go { background: var(--ink); color: #fff; }
@@ -601,7 +614,7 @@
   .sys-strip { display: flex; align-items: center; gap: 16px; margin-top: 26px; border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; background: var(--panel); }
   .sys-strip .sp { flex: 1; }
   .sys-strip .sp .track { height: 7px; background: #e7e4df; border-radius: 999px; overflow: hidden; }
-  .sys-strip .sp .fill { height: 100%; background: var(--green); width: 25%; border-radius: 999px; transition: width .5s var(--spring); }
+  .sys-strip .sp .fill { height: 100%; background: var(--green); width: 33%; border-radius: 999px; transition: width .5s var(--spring); }
   .sys-strip .lab { font-size: 13px; color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
   .sys-strip .lab span { color: var(--muted); font-weight: 400; }
 
@@ -618,6 +631,12 @@
   /* ---------- Round 8: account-first + value clarity ---------- */
   .save-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #137a40; background: var(--green-soft); padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
   .save-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+  /* Round 13 · post-pull brand accents — scoped so the pre-pull UI is untouched.
+     --green keeps its success semantics everywhere; these surfaces are identity, not status. */
+  body.branded .plan__mode { color: var(--brand); border-color: var(--brand); }
+  body.branded .aha { color: var(--brand); background: var(--brand-soft); }
+  body.branded .save-pill { color: var(--brand); background: var(--brand-soft); }
+  body.branded .save-pill .dot { background: var(--brand); }
   .ob__topright { display: flex; align-items: center; gap: 14px; }
   .google-btn.primary { border: 1.5px solid var(--ink); box-shadow: var(--shadow-card); font-weight: 600; padding: 14px; }
   .vchips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
@@ -709,6 +728,7 @@
   <span class="pb-step">Screen <b id="pbNum">1</b>/<span id="pbTotal">12</span> · <b id="pbName">Landing</b></span>
   <span class="pb-spacer"></span>
   <select id="pbJump" title="Jump to screen"></select>
+  <button onclick="simDay2()" style="background:#1f1f22; color:#fff; border:1px solid #34343a">☀️ Simulate day 2</button>
   <button onclick="reset()">↺ Restart</button>
 </div>
 
@@ -951,7 +971,7 @@
               <div class="input-prefix" style="flex:1"><span>https:// </span><input id="brandUrl" value="sweetlanecookies.com" /></div>
               <button class="btn btn--light" onclick="pullFromUrl()" style="white-space:nowrap">Pull details</button>
             </div>
-            <div id="urlPulled" class="hint pull-ok" style="display:none">✓ Pulled from <b id="urlHost">sweetlanecookies.com</b> — logo, brand colors, and company details imported into your workspace.</div>
+            <div id="urlPulled" class="hint pull-ok" style="display:none">✓ Brand kit imported from <b id="urlHost">sweetlanecookies.com</b> — logo &amp; colors applied to your workspace. It's yours now — look around.</div>
           </div>
           <div class="field"><label>Brand name</label><input class="input" id="brandName" placeholder="e.g. Sweet Lane Cookies" value="Sweet Lane Cookies" oninput="syncBrand()" /></div>
           <div class="field">
@@ -1007,7 +1027,7 @@
         <div class="ob__card">
           <div style="display:flex; gap:18px; align-items:flex-start">
             <div style="text-align:center">
-              <div style="width:64px; height:64px; border-radius:14px; background:var(--ink); color:#fff; display:grid; place-items:center; font-size:26px; font-weight:700" id="wsIcon">S</div>
+              <div style="width:64px; height:64px; border-radius:14px; background:var(--brand); color:#fff; display:grid; place-items:center; font-size:26px; font-weight:700" id="wsIcon">S</div>
               <div style="font-size:12px; color:var(--muted); margin-top:8px; cursor:pointer">Choose icon</div>
             </div>
             <div style="flex:1">
@@ -1149,7 +1169,7 @@
         <button class="x" onclick="closeWelcome()">✕</button>
         <div class="check" style="margin:0 auto 18px">✓</div>
         <h2>Your workspace is live, <span id="modalBrand">Sweet Lane Cookies</span> 🎉</h2>
-        <p>Four setups stand between you and a running franchise system. For each one, <b>Panda asks a few quick questions, shows you the plan, and runs it</b> the moment you approve.</p>
+        <p>Panda already finished <b>two setups</b> while you signed up — your workspace and your fee catalog. Four quick ones remain: for each, <b>Panda asks a few quick questions, shows you the plan, and runs it</b> the moment you approve.</p>
         <div class="meta" style="justify-content:center; margin:18px 0 0; display:inline-flex; gap:10px; flex-wrap:wrap">
           <span class="chip">🎁 Free to explore · no card yet</span>
           <span class="chip">📄 Pre-built from your FDD</span>
@@ -1166,6 +1186,38 @@
       <div class="modal intro">
         <button class="x" onclick="introLater()">✕</button>
         <div id="introBody"></div>
+      </div>
+    </div>
+
+    <!-- Round 13 · founder share-card: the all-done celebration is a shareable artifact -->
+    <div class="modal-bg" id="shareModal" onclick="if(event.target===this)closeShareCard()">
+      <div class="modal">
+        <button class="x" onclick="closeShareCard()">✕</button>
+        <div id="shareTile" style="width:54px; height:54px; border-radius:14px; background:var(--brand); color:#fff; display:grid; place-items:center; font-size:24px; font-weight:700; margin:0 auto 14px">S</div>
+        <h2><span id="shareBrand">Sweet Lane Cookies</span> put <span id="shareUnits">689</span> units on autopilot. 🎉</h2>
+        <p>Royalties collecting, agreements signing, reports drafting — set up in one sitting. Know another brand drowning in spreadsheets?</p>
+        <div class="copy-bar" style="margin-top:18px; text-align:left">
+          <input id="shareRef" value="coverpanda.co/r/sweet-lane-cookies" readonly />
+          <button class="btn btn--light btn--sm" onclick="copyShare(this)">Copy link</button>
+        </div>
+        <div style="margin-top:12px; font-size:12.5px; color:var(--muted-2)">Give a fellow franchisor 1 month free — get $200 credit when they go live.</div>
+      </div>
+    </div>
+
+    <!-- Round 13 · conversational bumper: the day-2 recap email, as a design artifact -->
+    <div class="modal-bg" id="emailModal" onclick="if(event.target===this)closeEmailModal()">
+      <div class="modal intro">
+        <button class="x" onclick="closeEmailModal()">✕</button>
+        <div style="border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px">
+          <div style="font-size:12.5px; color:var(--muted)">From <b style="color:var(--ink-soft)">Panda at CoverPanda 🐼</b> · to jordan@sweetlanecookies.com</div>
+          <div style="font-family:var(--display); font-size:19px; color:var(--ink-soft); margin-top:6px">Maria viewed your Franchise Agreement — and Monday’s run is set</div>
+          <div style="font-size:12px; color:var(--muted-2); margin-top:3px">Day-2 recap · 30 seconds to read</div>
+        </div>
+        <div class="iprep"><span class="ck">✓</span><span><b>Maria Lopez viewed the Franchise Agreement</b> twice yesterday — signature still pending. Want me to nudge her?</span></div>
+        <div class="iprep"><span class="ck">✓</span><span><b>Monday’s royalty run is scheduled</b> — invoice #001 is held for your review until then.</span></div>
+        <div class="iprep"><span class="ck">✓</span><span><b>Your first franchisee report is drafted</b> — it sends the moment you approve it.</span></div>
+        <button class="btn btn--dark btn--lg btn--block" style="margin-top:18px" onclick="closeEmailModal()">Open your command center →</button>
+        <div style="margin-top:12px; font-size:11px; color:var(--muted-2); text-align:center">⚡ Sent via CoverPanda · you’re 4 of 6 set up</div>
       </div>
     </div>
 
@@ -1225,6 +1277,20 @@
       </aside>
 
       <main class="app__main">
+        <!-- Round 13 · day-2 welcome-back banner (shown via the demo bar's "Simulate day 2") -->
+        <div class="agent-card day2" id="day2Banner" style="display:none">
+          <div class="agent-av">☀️</div>
+          <div class="agent-body">
+            <div class="agent-t">Welcome back, Jordan — day 2.</div>
+            <div class="agent-d">While you were away: <b>Maria viewed the Franchise Agreement</b> · <b>Monday’s royalty run is scheduled</b> · your <b>draft report awaits approval</b>.</div>
+            <div class="agent-acts">
+              <button class="btn btn--dark btn--sm" onclick="openPlan('reports')">Approve the draft report <span class="arrow">→</span></button>
+              <button class="btn btn--light btn--sm" id="nudgeBtn" onclick="nudgeMaria(this)">Nudge Maria</button>
+              <span class="muted-link" onclick="openEmailModal()">See the recap email →</span>
+              <span class="muted-link" onclick="dismissDay2()">Dismiss</span>
+            </div>
+          </div>
+        </div>
         <div class="app__head">
           <div>
             <h1>Your command center 🐼</h1>
@@ -1257,16 +1323,20 @@
         <!-- Get-started checklist: four self-contained setup journeys -->
         <div class="hub-sec">
           <span class="hs-t">Get started</span>
-          <span class="hs-d">Four quick setups, in any order — a few quick questions each, then a plan you approve.</span>
+          <span class="hs-d">Four quick setups left — Panda did the first two. Any order; a few questions each, then a plan you approve.</span>
           <span class="hs-fdd" id="hsFdd"></span>
+        </div>
+        <div class="predone">
+          <span class="pd-row"><span class="ck">✓</span> Workspace built — locations, brand &amp; portal structure <span class="pd-by">Panda</span></span>
+          <span class="pd-row"><span class="ck">✓</span> Fee catalog drafted — your rates, ready to confirm <span class="pd-by">Panda</span></span>
         </div>
         <div class="journey-grid" id="journeyGrid"></div>
 
         <!-- Setup checklist progress -->
         <div class="sys-strip">
-          <div class="lab" id="sysLab">Your setup checklist <span>· each step is quick, and Panda guides you through it</span></div>
+          <div class="lab" id="sysLab">Your setup checklist <span>· Panda finished the first two while you signed up</span></div>
           <div class="sp"><div class="track"><div class="fill" id="sysFill"></div></div></div>
-          <div class="lab" id="sysPct">0 of 4 set up</div>
+          <div class="lab" id="sysPct">2 of 6 set up</div>
         </div>
 
         <div class="upgrade">
@@ -1780,6 +1850,22 @@
           </div>
         </div>
 
+        <!-- Round 13 · the artifact, not the stat: their first invoice, rendered -->
+        <div class="docprev" style="max-width:420px; margin:26px auto 0; text-align:left">
+          <div class="docpage" style="cursor:default">
+            <div style="display:flex; align-items:center; gap:9px; margin-bottom:12px">
+              <div id="invTile" style="width:26px; height:26px; border-radius:7px; background:var(--brand); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:700; flex:none">S</div>
+              <div>
+                <div class="dt" style="margin:0" id="invBrand">Sweet Lane Cookies</div>
+                <div style="font-size:10.5px; color:var(--muted-2)">Invoice #001 · SLC, UT #1 — drafted, held for your review</div>
+              </div>
+            </div>
+            <div id="invLines"></div>
+            <div class="inv-total" id="invTotal"></div>
+            <div style="margin-top:12px; font-size:10px; color:var(--muted-2); text-align:center">⚡ Sent via CoverPanda — coverpanda.co</div>
+          </div>
+        </div>
+
         <div class="trial-banner pull-ok" style="max-width:620px;margin:24px auto 0;justify-content:center;text-align:left">
           <span class="em">🎁</span>
           <div>It's <b>free to explore</b> — no card required. Each setup below comes with a <b>plan Panda already drafted</b>; you review, adjust, and approve.</div>
@@ -1932,7 +2018,10 @@
     state.fdd = false; state.auv = 0; state.fees = JSON.parse(JSON.stringify(FEE_DEFS));
     state.goal = 'royalties';
     state.journeys = freshJourneys(); state.netLists = { ops:[], vns:[], tms:[] }; state.insightDismissed = false; state.account = false; state.billing = false;
-    state.introSeen = {}; hideIntro(); closePlan();
+    state.introSeen = {}; hideIntro(); closePlan(); closeShareCard(); closeEmailModal(); dismissDay2();
+    document.documentElement.style.removeProperty('--brand');
+    document.documentElement.style.removeProperty('--brand-soft');
+    document.body.classList.remove('branded');
     var fp = document.getElementById('fddPulled'); if (fp) fp.style.display='none';
     var up = document.getElementById('urlPulled'); if (up) up.style.display='none';
     var fb = document.getElementById('fddBtn'); if (fb){ fb.textContent='Upload FDD'; fb.disabled=false; }
@@ -1984,6 +2073,10 @@
     var host = (document.getElementById('brandUrl').value||'sweetlanecookies.com').replace(/^https?:\/\//,'').replace(/\/.*$/,'');
     set('urlHost', host);
     var el = document.getElementById('urlPulled'); if (el) el.style.display = 'block';
+    // Mirror moment: the workspace repaints with the customer's brand kit.
+    document.documentElement.style.setProperty('--brand', '#b23a64');
+    document.documentElement.style.setProperty('--brand-soft', '#f9e9ef');
+    document.body.classList.add('branded');
   }
   function setFee(key, patch){ state.fees.forEach(function(f){ if (f.key===key) Object.assign(f, patch); }); }
   function uploadFdd(){
@@ -2012,6 +2105,23 @@
     return d.toLocaleDateString('en-US',{month:'long', day:'numeric'});
   }
 
+  // Round 13: the payoff renders the actual first invoice — the user's brand,
+  // their fees, their per-location weekly number — not a stat about it.
+  function renderPayoffInvoice(){
+    var lines = document.getElementById('invLines'); if (!lines) return;
+    var onFees = state.fees.filter(function(f){ return f.on; });
+    var total = 0;
+    lines.innerHTML = onFees.map(function(f){
+      var wk = annualPerLoc(f) / 52; total += wk;
+      var rate = f.label.split(' ')[0] + ' ' + (f.type==='pct' ? f.rate+'%' : '$'+fmt(f.rate));
+      var amt = (f.type==='pct' && !state.auv) ? '—' : '$'+fmt(wk);
+      return '<div class="inv-line"><span>'+rate+'</span><span>'+amt+'</span></div>';
+    }).join('');
+    var tot = document.getElementById('invTotal');
+    if (tot) tot.innerHTML = '<span>Weekly total · per location</span><span>$'+fmt(total)+(state.auv ? '' : ' <i style="font-style:normal; color:var(--muted-2); font-weight:400">+ % fees once AUV is set</i>')+'</span>';
+    set('invBrand', state.brand);
+    var t = document.getElementById('invTile'); if (t) t.textContent = (state.brand[0]||'S').toUpperCase();
+  }
   function syncAll(){
     if (cur===6 && state.locs.length===0 && state.locOpen>0) generateLocs(state.locOpen, 8);
     var nLoc = state.locs.length + (state.moreLocs||0); if (!nLoc) nLoc = state.locOpen;
@@ -2035,6 +2145,7 @@
     set('payoffLocs', fmt(openN));
     set('payoffSold', fmt(state.locSold || 0));
     var onFees = state.fees.filter(function(f){ return f.on; });
+    renderPayoffInvoice();
     // hub FDD provenance pill
     set('hsFdd', state.fdd
       ? '📄 Pre-filled from your FDD — fees, ' + fmt(openN + (state.locSold||0)) + ' units & your first invoice'
@@ -2112,7 +2223,7 @@
     reports:   { order:['reports','royalties','agreements','network'],
       lede:'You chose insight docs &amp; reports first. Your first update is drafted from your live numbers — set a cadence and Panda auto-drafts it every period.' },
     overview:  { order:['royalties','agreements','reports','network'],
-      lede:'Here’s your whole system, pre-built from your FDD. Four quick setups in any order — Panda drafted a plan for each; you review and approve.' }
+      lede:'Here’s your whole system, pre-built from your FDD. Two setups are already done; four quick ones remain — Panda drafted a plan for each; you review and approve.' }
   };
   var JC_DESC = {
     royalties:'Set up your fee templates &amp; product catalog, then auto-collect royalty, marketing &amp; tech fees from every unit.',
@@ -2167,7 +2278,7 @@
         + '<div class="jc-cta"><span class="lab">'+st.cta+'</span><span class="arrow">→</span></div>'
         + '</div>';
     }).join('');
-    set('hubLede', map.lede);
+    var hl = document.getElementById('hubLede'); if (hl) hl.innerHTML = map.lede;
     renderAiSugs(map.order);
     renderSysProgress();
     var ins = document.getElementById('agentInsight');
@@ -2196,11 +2307,13 @@
     }[state.goal];
     var ip = document.getElementById('aiPrompt'); if (ip && firstPrompt) ip.value = firstPrompt;
   }
-  // The "Get started" checklist = the 4 setup journeys. Returns {done,total}.
+  // The "Get started" checklist = 2 setups Panda pre-completed (workspace,
+  // fee catalog) + the 4 user journeys. Endowed progress: users start at 2 of 6.
+  var PRE_DONE = 2;
   function setupProgress(){
     var j = state.journeys;
     var steps = [ j.royalties, j.agreements>0, j.reports, (j.net.operators+j.net.vendors+j.net.team)>0 ];
-    return { done: steps.filter(Boolean).length, total: steps.length };
+    return { done: PRE_DONE + steps.filter(Boolean).length, total: PRE_DONE + steps.length };
   }
   function renderSysProgress(){
     var p = setupProgress(), pct = Math.round(p.done/p.total*100);
@@ -2414,8 +2527,8 @@
           q: 'Anything to adjust before I draft it? Your FDD defaults to a 10-year term and a $45k franchise fee — type a change, or just send "looks good".',
           default: 'Looks good — use the FDD defaults', placeholder: 'e.g. make it a 5-year term' },
         { type:'connect', key:'esign',
-          q: 'I’ll send it for legally-binding e-signature. Connect your e-sign provider so signed copies sync straight back into the workspace.',
-          connect: { icon:'✍️', title:'Connect e-signature', desc:'DocuSign, Dropbox Sign, or similar. Demo only — nothing is actually linked.', label:'Connect e-sign', connectedMsg:'E-signature connected' } },
+          q: 'E-signature is <b>built into CoverPanda</b> — I’ll place the signature &amp; date fields and track every view. Want me to arm auto-reminders so it never stalls in an inbox?',
+          connect: { icon:'✍️', title:'Native e-sign — built in', desc:'Legally-binding signatures with a full audit trail, no third-party tool to connect. Demo only.', label:'Arm reminders & audit trail', connectedMsg:'Native e-sign armed — reminders every 3 days' } },
         { type:'finish', cta:'Send for signature →',
           lead: 'Ready to send — here’s the plan:',
           summary: function(a){
@@ -2423,7 +2536,7 @@
             var rows = [
               '<b>'+doc+'</b> going to <b>'+esc(a.recipient||'your contact')+'</b>',
               (/looks good/i.test(a.terms||'') ? 'Drafted on your <b>FDD defaults</b> (10-yr term, $45k fee)' : 'Adjusted: <b>'+esc(a.terms)+'</b>'),
-              a.esign==='connected' ? 'Sent via your <b>connected e-sign</b> — signatures sync back automatically' : 'Ready to e-sign once a provider is connected',
+              a.esign==='connected' ? 'Sent with <b>CoverPanda native e-sign</b> — reminders every 3 days, full audit trail' : 'Sent with <b>CoverPanda native e-sign</b> — reminders off for now',
               'The moment they sign, Panda starts their <b>onboarding checklist</b>'
             ];
             return rows.map(function(r){ return '<div class="csum-row"><span class="ck">✓</span><span>'+r+'</span></div>'; }).join('');
@@ -2680,7 +2793,7 @@
           ctx:'They get their own portal — where they sign agreements and pay royalties.',
           placeholder:'Name · email — e.g. Maria Lopez · maria@email.com', sample:'Maria Lopez · maria@email.com' },
         { key:'vendors', q:'Want the starter vendor list?',
-          ctx:'Food & packaging, POS, build-out — the categories every new unit orders from.',
+          ctx:'Food & packaging, POS, build-out — the categories every new unit orders from. Each vendor gets an invite to claim their profile on CoverPanda.',
           chips:[ {label:'Add the starter list', value:'yes'}, {label:'Skip vendors for now', value:'no'} ], pick:'yes' },
         { key:'team', q:'Bring in your own team?',
           ctx:'Finance and legal get scoped access to just their steps — banking and agreements.',
@@ -2689,14 +2802,14 @@
       summary:function(a){
         var c = parseContact(a.op, 'Maria Lopez · maria@email.com');
         return [ '<b>'+esc(c.name)+'</b> gets a branded portal invite'+(c.email ? ' at <b>'+esc(c.email)+'</b>' : ''),
-          a.vendors==='yes' ? '<b>3 starter vendors</b> added to your approved list' : 'Vendors skipped — add them anytime',
+          a.vendors==='yes' ? '<b>3 starter vendors</b> approved — each gets an invite to claim their profile' : 'Vendors skipped — add them anytime',
           a.team==='both' ? '<b>Finance & legal invited</b> with scoped access' : 'Solo for now — invite teammates anytime',
           'Every invite <b>carries your brand</b> into a new operator’s hands' ];
       },
       exec:function(a){
         var c = parseContact(a.op, 'Maria Lopez · maria@email.com');
         return [ 'Creating '+c.name+'’s portal & sending the invite',
-          a.vendors==='yes' ? 'Publishing your approved-vendor list' : 'Skipping vendors',
+          a.vendors==='yes' ? 'Publishing your approved-vendor list & sending claim invites' : 'Skipping vendors',
           a.team==='both' ? 'Sending scoped invites to finance & legal' : 'Keeping it solo' ];
       },
       onFinish:function(a){
@@ -2914,16 +3027,67 @@
     var prog = p.done >= p.total
       ? 'That’s <b>all '+p.total+'</b> done — your franchise system is fully set up. 🎉'
       : 'That’s <b>'+p.done+' of '+p.total+'</b> on your setup checklist. Pick the next one whenever — there’s a plan waiting for each.';
+    // Round 13 · the money moment: projected revenue becomes a SCHEDULED run
+    // with a date and a dollar figure — the first-strike value moment.
+    var money = '';
+    if (planKey === 'royalties'){
+      var d = new Date(); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); // next Monday
+      var dateStr = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+      var n = state.locOpen || 0, wk = 0;
+      state.fees.forEach(function(f){ wk += annualPerLoc(f); }); wk = wk * n / 52;
+      money = state.auv
+        ? '<div style="margin-top:10px; font-size:14px">💰 First royalty run: <b>'+dateStr+'</b> · est. <b>$'+fmt(wk)+'</b> across <b>'+fmt(n)+' units</b></div>'
+        : '<div style="margin-top:10px; font-size:14px">💰 First royalty run: <b>'+dateStr+'</b> across <b>'+fmt(n)+' units</b> — add your AUV to see the estimated amount</div>';
+    }
     var body = planEl('planBody');
-    body.insertAdjacentHTML('beforeend', '<div class="plan__donecard">'+def.done+'<br><span style="color:var(--muted)">'+prog+'</span></div>');
+    body.insertAdjacentHTML('beforeend', '<div class="plan__donecard">'+def.done+money+'<br><span style="color:var(--muted)">'+prog+'</span></div>');
     body.scrollTop = body.scrollHeight;
-    // The money-moment journey hands off to the billing value-gate — collection
-    // is configured; adding billing is what flips it from preview to live.
-    planEl('planFoot').innerHTML = (def.goLive && !state.billing)
-      ? '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan();go(7)">Go live — add billing <span class="arrow">→</span></button>'
-        + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="closePlan()">Back to my setup checklist — add billing later</span></div>'
-      : '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my setup checklist <span class="arrow">→</span></button>';
+    // Foot branching — the all-done celebration (share card) outranks the
+    // goLive hand-off: it's the rarer, more valuable moment. goLive stays on
+    // the partial branch for the usual royalties-first path.
+    if (p.done >= p.total){
+      planEl('planFoot').innerHTML =
+        '<button class="btn btn--dark btn--lg btn--block" onclick="openShareCard()">Share your build 🎉</button>'
+        + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="closePlan()">Back to my setup checklist</span></div>';
+    } else {
+      planEl('planFoot').innerHTML = (def.goLive && !state.billing)
+        ? '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan();go(7)">Go live — add billing <span class="arrow">→</span></button>'
+          + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="closePlan()">Back to my setup checklist — add billing later</span></div>'
+        : '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my setup checklist <span class="arrow">→</span></button>';
+    }
   }
+  function openShareCard(){
+    closePlan(); // .modal-bg (z 900) renders under the plan overlay (z 950)
+    set('shareBrand', state.brand);
+    set('shareUnits', fmt(state.locOpen || nUnits()));
+    var t = document.getElementById('shareTile'); if (t) t.textContent = (state.brand[0]||'S').toUpperCase();
+    var r = document.getElementById('shareRef'); if (r) r.value = 'coverpanda.co/r/' + state.handle;
+    document.getElementById('shareModal').classList.add('show');
+  }
+  function closeShareCard(){ var m = document.getElementById('shareModal'); if (m) m.classList.remove('show'); }
+  window.openShareCard = openShareCard; window.closeShareCard = closeShareCard;
+
+  // Round 13 · day-2 simulation: the MVA/adoption story — what brings a
+  // signed-up founder back. Seeds a realistic morning-after state.
+  function simDay2(){
+    reset(); // idempotent base (reset ends at screen 0; we navigate below)
+    state.account = true; state.billing = true;
+    pullFromUrl(); // day 1 already imported their brand kit — day 2 wears it
+    uploadFdd();
+    state.journeys.royalties = true;
+    state.journeys.agreements = 1;
+    state.insightDismissed = true; // day 2 stays single-voiced: the banner leads
+    var nb = document.getElementById('nudgeBtn'); if (nb){ nb.textContent = 'Nudge Maria'; nb.disabled = false; }
+    syncAll(); go(9); // bare go(9) — a return visit gets no welcome modal
+    var b = document.getElementById('day2Banner'); if (b) b.style.display = '';
+  }
+  function dismissDay2(){ var b = document.getElementById('day2Banner'); if (b) b.style.display = 'none'; }
+  function openEmailModal(){ document.getElementById('emailModal').classList.add('show'); }
+  function closeEmailModal(){ var m = document.getElementById('emailModal'); if (m) m.classList.remove('show'); }
+  function nudgeMaria(el){ el.textContent = 'Nudged ✓ — I’ll tell you when she opens it'; el.disabled = true; }
+  window.simDay2 = simDay2; window.dismissDay2 = dismissDay2;
+  window.openEmailModal = openEmailModal; window.closeEmailModal = closeEmailModal; window.nudgeMaria = nudgeMaria;
+
   function planDelegate(){
     var def = plan.def; if (!def) return;
     state.journeys.delegated[plan.key] = def.delegate.role;
@@ -2933,8 +3097,23 @@
       + '<div class="check" style="margin:0 auto 16px">✓</div>'
       + '<h2 style="text-align:center">Sent to your '+def.delegate.role+'.</h2>'
       + '<p style="text-align:center">I emailed <b>'+def.delegate.email+'</b> these questions with a secure link to finish and approve the plan. I’ll ping you the moment it runs — nothing else is blocked while you wait.</p></div>';
-    planEl('planFoot').innerHTML = '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my checklist</button>';
+    planEl('planFoot').innerHTML = '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my checklist</button>'
+      + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="planAdvisorView()">Preview what they’ll see →</span></div>';
   }
+  // Round 13 · the advisor loop: what the delegate's secure link opens. Same
+  // plan, same approve — plus the hook that turns advisors into a channel.
+  function planAdvisorView(){
+    var def = plan.def; if (!def) return;
+    var rows = def.summary(plan.answers).map(function(r){ return '<div class="csum-row"><span class="ck">✓</span><span>'+r+'</span></div>'; }).join('');
+    planEl('planBody').innerHTML =
+      '<div class="advbar">📥 <b>Jordan at '+esc(state.brand)+'</b> sent you this plan to review and approve.<br><span><b>CoverPanda for advisors</b> — manage every franchise client in one place. <span class="link">Create your free advisor account →</span></span></div>'
+      + '<div class="plan__pre" style="margin-top:16px"><h3>'+def.outcome+'</h3></div>'
+      + '<div class="csummary" style="margin-top:6px">'+rows+'</div>';
+    planEl('planFoot').innerHTML = '<div class="plan__eta">'+def.eta+'</div>'
+      + '<button class="btn btn--dark btn--lg btn--block" onclick="planApprove()">Approve & run plan <span class="arrow">→</span></button>'
+      + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="planDelegate()">← Back to my view</span></div>';
+  }
+  window.planAdvisorView = planAdvisorView;
   window.openPlan=openPlan; window.closePlan=closePlan; window.planAnswer=planAnswer; window.planText=planText;
   window.planBack=planBack; window.planAdjust=planAdjust; window.planFddSkip=planFddSkip;
   window.planApprove=planApprove; window.planDelegate=planDelegate;
