@@ -223,6 +223,74 @@
   .modal h2 { font-family: var(--display); font-weight: 500; font-size: 27px; letter-spacing: -0.02em; color: var(--ink-soft); margin-bottom: 8px; }
   .modal p { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 
+  /* ---------- Section-intro modal (first visit to each setup) ---------- */
+  .modal.intro { text-align: left; max-width: 478px; }
+  .modal.intro h2 { font-size: 25px; margin: 10px 0 6px; }
+  .ikick { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--stone); padding: 5px 11px; border-radius: 999px; }
+  .iprep-lab { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 16px 0 8px; }
+  .iprep { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--muted); line-height: 1.45; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .iprep:last-of-type { border-bottom: 0; }
+  .iprep .ck { color: var(--green); font-weight: 700; flex: none; }
+  .iprep b { color: var(--ink-soft); }
+  .ifdd { margin-top: 12px; font-size: 13px; color: var(--muted); background: var(--stone); border-radius: 12px; padding: 11px 14px; }
+  .itime { font-size: 12.5px; color: var(--muted-2); margin: 14px 0 14px; }
+  .iacts { display: flex; justify-content: space-between; gap: 12px; margin-top: 13px; font-size: 13px; }
+
+  /* ---------- Plan mode (Round 11): Panda proposes → you adjust → approve → it runs ---------- */
+  .plan { width: 100%; max-width: 600px; max-height: 92vh; background: var(--card); border: 1px solid var(--border); border-radius: 24px 24px 0 0; box-shadow: 0 30px 80px rgba(20,18,16,.28); display: flex; flex-direction: column; overflow: hidden; animation: convoIn .42s var(--spring); }
+  @media (min-width: 720px) { .plan { border-radius: 24px; max-height: 86vh; } }
+  .plan__mode { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); border: 1.5px solid var(--ink-soft); padding: 4px 10px; border-radius: 999px; flex: none; }
+  .plan__body { flex: 1; overflow-y: auto; padding: 20px 22px 10px; }
+  .plan__foot { flex: none; padding: 14px 22px 18px; border-top: 1px solid var(--border); background: var(--card); }
+  .plan__pre { margin-bottom: 6px; }
+  .plan__pre h3 { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -0.02em; color: var(--ink-soft); margin-bottom: 5px; }
+  .plan__pre p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .plan__src { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); background: var(--stone); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; margin-top: 10px; }
+  .pstep { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .pstep:last-of-type { border-bottom: 0; }
+  .pstep__n { width: 27px; height: 27px; border-radius: 50%; background: var(--stone); border: 1px solid var(--border); display: grid; place-items: center; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); flex: none; margin-top: 1px; transition: all .2s ease; }
+  .pstep__n.run { background: var(--ink); border-color: var(--ink); color: #fff; animation: ppulse 1s ease infinite; }
+  .pstep__n.ok { background: var(--green); border-color: var(--green); color: #fff; }
+  @keyframes ppulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  .pstep__b { flex: 1; min-width: 0; }
+  .pstep__t { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .pstep__d { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+  .pstep__d b { color: var(--ink-soft); }
+  .pstep__opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pstep__run { font-size: 12.5px; color: var(--muted-2); margin-top: 7px; display: none; }
+  .pstep.running .pstep__run { display: block; }
+  .pstep.locked .pstep__opts .cchip { pointer-events: none; opacity: .55; }
+  .pstep.locked .pstep__opts .cchip--rec { opacity: 1; }
+  .plan__eta { font-size: 12.5px; color: var(--muted-2); margin-bottom: 11px; }
+  .plan__acts2 { display: flex; justify-content: space-between; gap: 12px; margin-top: 11px; font-size: 13px; }
+  .plan__donecard { background: var(--stone); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-top: 14px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+  /* plan mode · question phase (cowork-style: one question at a time, visible progress) */
+  .qprog { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted-2); margin: 6px 0 16px; }
+  .qdots { display: inline-flex; gap: 6px; align-items: center; }
+  .qdot { width: 7px; height: 7px; border-radius: 50%; background: var(--field); transition: all .2s ease; }
+  .qdot.done { background: var(--green); }
+  .qdot.cur { background: var(--ink); transform: scale(1.25); }
+  .qq { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -0.02em; color: var(--ink-soft); line-height: 1.3; margin-bottom: 8px; }
+  .qctx { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  /* plan mode · live previews (doc mock w/ signature placement + report-type mocks) */
+  .qprev { margin-top: 18px; }
+  .docprev { background: var(--stone); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .docpage { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 8px; max-width: 330px; margin: 0 auto; padding: 18px 18px 14px; box-shadow: 0 12px 28px -18px rgba(20,18,16,.35); cursor: crosshair; }
+  .docpage .dt { font-weight: 700; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 12px; }
+  .docpage .dl { height: 7px; border-radius: 4px; background: var(--field); margin: 8px 0; }
+  .docpage .dl.short { width: 58%; } .docpage .dl.mid { width: 84%; }
+  .sigslot { margin-top: 14px; border: 1.5px dashed var(--muted-2); border-radius: 8px; padding: 9px 10px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  .sigpin { position: absolute; transform: translate(-50%,-50%); background: var(--green); color: #fff; font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px; box-shadow: 0 8px 18px -6px rgba(0,179,71,.55); pointer-events: none; white-space: nowrap; animation: pop .25s var(--spring); }
+  .rprev { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; max-width: 340px; box-shadow: 0 10px 24px -18px rgba(20,18,16,.3); }
+  .rprev .rt { font-weight: 700; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; }
+  .rprev .bars { display: flex; align-items: flex-end; gap: 6px; height: 48px; margin: 10px 0; }
+  .rprev .bar { flex: 1; background: var(--green); opacity: .85; border-radius: 4px 4px 0 0; }
+  .rprev .row { display: flex; gap: 8px; align-items: center; margin: 7px 0; }
+  .rprev .row .c { height: 7px; border-radius: 4px; background: var(--field); flex: 1; }
+  .rprev .chk { width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid var(--muted-2); flex: none; }
+  .rprev .chk.on { background: var(--green); border-color: var(--green); }
+  .rprev .ban { height: 36px; border-radius: 8px; background: linear-gradient(120deg, #ffd9a8, #ff9d66); margin-bottom: 10px; }
+
   /* ---------- Plan picker ---------- */
   .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
   .plan { border: 1px solid var(--border); border-radius: 18px; padding: 26px; background: #fff; position: relative; transition: border .15s ease, box-shadow .15s ease; }
@@ -498,9 +566,10 @@
   .agent-card.ok { border-color: var(--green); background: linear-gradient(180deg,#fff,var(--green-soft)); }
 
   /* Section label */
-  .hub-sec { display: flex; align-items: baseline; justify-content: space-between; margin: 30px 0 -6px; }
+  .hub-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 30px 0 -6px; }
   .hub-sec .hs-t { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--ink-soft); }
-  .hub-sec .hs-d { font-size: 12.5px; color: var(--muted); }
+  .hub-sec .hs-d { font-size: 12.5px; color: var(--muted); flex: 1; }
+  .hub-sec .hs-fdd { font-size: 12px; color: var(--muted); background: var(--stone); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
 
   /* Journey cards — the select-your-journey spine */
   .journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
@@ -516,6 +585,7 @@
   .jc-badge { position: absolute; top: -10px; left: 18px; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
   .jc-badge.go { background: var(--ink); color: #fff; }
   .jc-badge.dn { background: var(--green); color: #fff; }
+  .jc-badge.wt { background: #fdebd2; color: #8a5a00; }
   .jc-desc { font-size: 13px; color: var(--muted); margin-top: 11px; line-height: 1.45; flex: 1; }
   .jc-status { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; margin-top: 14px; }
   .jc-status .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
@@ -635,7 +705,7 @@
 
 <!-- Prototype chrome -->
 <div id="protobar">
-  <span class="pb-tag"><span class="pb-dot"></span> CoverPanda · Signup Revamp Prototype</span>
+  <span class="pb-tag"><span class="pb-dot"></span> CoverPanda · Signup Revamp Prototype · sample brand data ("Sweet Lane Cookies")</span>
   <span class="pb-step">Screen <b id="pbNum">1</b>/<span id="pbTotal">12</span> · <b id="pbName">Landing</b></span>
   <span class="pb-spacer"></span>
   <select id="pbJump" title="Jump to screen"></select>
@@ -652,11 +722,11 @@
         coverpanda
       </a>
       <div class="links">
-        <span>Franchisors</span><span>Franchisees</span><span>Services</span><span>Pricing</span>
+        <span>Franchisors</span><span>Franchisees</span><span>Services</span><span onclick="go(1)" style="cursor:pointer">Pricing</span>
       </div>
       <div class="right">
         <span class="muted-link" onclick="go(2)">Sign in</span>
-        <a class="btn btn--dark btn--sm" onclick="go(1)">Start free trial</a>
+        <a class="btn btn--dark btn--sm" onclick="go(2)">Start free trial</a>
       </div>
     </div>
 
@@ -675,10 +745,10 @@
       <h1>The all-in-one franchise operating system.</h1>
       <p class="sub">Tell us what you charge — our setup builds your locations, fee catalog, and first invoice in under a minute. Then collect royalties from your franchisees, all in one place.</p>
       <div class="lp-cta">
-        <a class="btn btn--dark btn--lg" onclick="go(1)">Start free trial <span class="arrow">→</span></a>
+        <a class="btn btn--dark btn--lg" onclick="go(2)">Start free trial <span class="arrow">→</span></a>
         <a class="btn btn--ghost btn--lg" onclick="go(10)">Talk to us</a>
       </div>
-      <div class="lp-trial-note">30 days free · No setup calls · Be live today</div>
+      <div class="lp-trial-note">30 days free · No setup calls · Your system builds itself</div>
 
       <div class="lp-mock">
         <div class="lp-mock__bar"><i></i><i></i><i></i></div>
@@ -782,11 +852,11 @@
         </a>
         <div class="auth__left-inner">
           <h1>Create your free workspace.</h1>
-          <p>This is your account — everything you set up next saves here automatically. One tap to start your 30-day trial, then we build your franchise system with you.</p>
+          <p>One tap, and Panda starts building your franchise system around your brand — locations, fee catalog, and your first invoice, drafted before you finish signing up.</p>
           <div class="auth__proof">
             <div class="row"><span style="color:var(--green)">✓</span> Free for 30 days · no card required</div>
-            <div class="row"><span style="color:var(--green)">✓</span> Live and ready to deploy in minutes, not weeks</div>
-            <div class="row"><span style="color:var(--green)">✓</span> Auto-saved as you go · cancel anytime in one click</div>
+            <div class="row"><span style="color:var(--green)">✓</span> Built for you from your website &amp; FDD — no forms</div>
+            <div class="row"><span style="color:var(--green)">✓</span> Every setup is a plan you approve — Panda does the rest</div>
           </div>
         </div>
       </div>
@@ -824,7 +894,7 @@
   </section>
 
   <!-- ============ SCREEN 3: VERIFY EMAIL ============ -->
-  <section class="screen" data-name="Verify email">
+  <section class="screen" data-name="Verify email (deprecated — verification is async)" data-deprecated="1">
     <div class="auth">
       <div class="auth__left">
         <a class="logo" onclick="go(0)">
@@ -913,15 +983,15 @@
         </div>
 
         <div class="ob__actions">
-          <button class="btn btn--dark btn--lg" onclick="go(17)">Build my workspace <span class="arrow">→</span></button>
-          <span class="muted-link" onclick="go(16)">Back</span>
+          <button class="btn btn--dark btn--lg" onclick="go(16)">Continue <span class="arrow">→</span></button>
+          <span class="muted-link" onclick="go(2)">Back</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ SCREEN 5: CREATE WORKSPACE ============ -->
-  <section class="screen" data-name="Create workspace">
+  <section class="screen" data-name="Create workspace (deprecated — auto-derived from brand)" data-deprecated="1">
     <div class="ob">
       <div class="ob__top">
         <a class="logo logo--sm" onclick="go(0)">
@@ -1009,7 +1079,7 @@
           coverpanda
         </a>
         <span></span>
-        <span class="muted-link" onclick="go(12)">← Back to royalty setup</span>
+        <span class="muted-link" onclick="go(9)">← Back to my command center</span>
       </div>
       <div class="ob__body">
         <span class="aha" style="margin-bottom:14px">Value gate · turn preview into live</span>
@@ -1035,14 +1105,14 @@
         </div>
         <div class="ob__actions">
           <button class="btn btn--dark btn--lg" onclick="goLive()">Go live <span class="arrow">→</span></button>
-          <span class="muted-link" onclick="goLive()">I'll add billing later →</span>
+          <span class="muted-link" onclick="go(9)">I'll add billing later →</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ SCREEN 8: SUCCESS (legacy — now shown as a modal over the workspace, screen 9) ============ -->
-  <section class="screen" data-name="Trial activated (legacy → modal)">
+  <section class="screen" data-name="Trial activated (deprecated — replaced by welcome modal)" data-deprecated="1">
     <div class="ob">
       <div class="ob__top">
         <a class="logo logo--sm" onclick="go(0)">
@@ -1079,15 +1149,23 @@
         <button class="x" onclick="closeWelcome()">✕</button>
         <div class="check" style="margin:0 auto 18px">✓</div>
         <h2>Your workspace is live, <span id="modalBrand">Sweet Lane Cookies</span> 🎉</h2>
-        <p>Everything's pre-built from your FDD. Next up is a short <b>Get-started checklist</b> — set up royalties, send your first agreement, publish a franchisee update, and grow your network. Each one's quick, you can do them in any order, and I'll walk you through every step.</p>
+        <p>Four setups stand between you and a running franchise system. For each one, <b>Panda asks a few quick questions, shows you the plan, and runs it</b> the moment you approve.</p>
         <div class="meta" style="justify-content:center; margin:18px 0 0; display:inline-flex; gap:10px; flex-wrap:wrap">
           <span class="chip">🎁 Free to explore · no card yet</span>
-          <span class="chip">🔗 app.coverpanda.co/<span id="modalHandle">sweet-lane-cookies</span></span>
+          <span class="chip">📄 Pre-built from your FDD</span>
         </div>
         <div style="margin-top:24px">
-          <button class="btn btn--dark btn--lg btn--block" onclick="startGuidedSetup()">Set it up with Panda <span class="arrow">→</span></button>
+          <button class="btn btn--dark btn--lg btn--block" onclick="startGuidedSetup()">Review my first plan <span class="arrow">→</span></button>
         </div>
-        <div style="margin-top:12px; font-size:12.5px; color:var(--muted-2)">Panda asks a few quick questions — no forms, no toggles</div>
+        <div style="margin-top:12px; font-size:12.5px; color:var(--muted-2)">A few quick questions → a plan you approve → Panda runs it. ~60 seconds each.</div>
+      </div>
+    </div>
+
+    <!-- Section-intro modal: frames each setup on first visit (Round 10) -->
+    <div class="modal-bg" id="introModal" onclick="if(event.target===this)introLater()">
+      <div class="modal intro">
+        <button class="x" onclick="introLater()">✕</button>
+        <div id="introBody"></div>
       </div>
     </div>
 
@@ -1104,6 +1182,23 @@
         </div>
         <div class="convo__body" id="convoBody"></div>
         <div class="convo__foot" id="convoFoot"></div>
+      </div>
+    </div>
+
+    <!-- Plan-mode overlay (Round 11): Panda proposes a plan → you adjust inline → approve → it runs -->
+    <div class="convo-bg" id="planBg" onclick="if(event.target===this)closePlan()">
+      <div class="plan" role="dialog" aria-modal="true" aria-label="Panda plan">
+        <div class="convo__head">
+          <div class="convo__av">🐼</div>
+          <div class="convo__ht">
+            <div class="convo__title" id="planTitle">Panda’s plan</div>
+            <div class="convo__sub" id="planSub">Review · adjust · approve</div>
+          </div>
+          <span class="plan__mode">Plan mode</span>
+          <button class="convo__x" onclick="closePlan()" aria-label="Close">✕</button>
+        </div>
+        <div class="plan__body" id="planBody"></div>
+        <div class="plan__foot" id="planFoot"></div>
       </div>
     </div>
 
@@ -1162,7 +1257,8 @@
         <!-- Get-started checklist: four self-contained setup journeys -->
         <div class="hub-sec">
           <span class="hs-t">Get started</span>
-          <span class="hs-d">Four quick setups — do them in any order, whenever you’re ready. Panda walks you through each one.</span>
+          <span class="hs-d">Four quick setups, in any order — a few quick questions each, then a plan you approve.</span>
+          <span class="hs-fdd" id="hsFdd"></span>
         </div>
         <div class="journey-grid" id="journeyGrid"></div>
 
@@ -1565,12 +1661,12 @@
           <svg width="22" height="22" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="8" fill="#0c0c0d"/><circle cx="9.7" cy="13.3" r="1.5" fill="#fff"/><circle cx="16.3" cy="13.3" r="1.5" fill="#fff"/><path d="M10.5 17.2c.9 1 3.1 1 4 0" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
           coverpanda
         </a>
-        <div class="ob__topright"><span class="save-pill"><span class="dot"></span> Workspace created · free trial active</span><span class="muted-link" onclick="go(2)">Back</span></div>
+        <div class="ob__topright"><span class="save-pill"><span class="dot"></span> Brand saved · one step to your workspace</span><span class="muted-link" onclick="go(4)">Back</span></div>
       </div>
       <div class="ob__body wide">
-        <span class="aha" style="margin-bottom:14px">You're in · let's personalize your workspace</span>
+        <span class="aha" style="margin-bottom:14px">Last step · then Panda builds your system</span>
         <h1 class="ob__h">What do you want to set up first?</h1>
-        <p class="ob__sub">Your free workspace is live and saving as you go. Pick what matters most right now — we'll walk you through setting it up, and you get the whole system either way.</p>
+        <p class="ob__sub">Pick what matters most right now — Panda tailors your workspace and your first setup plan around it. You get the whole system either way.</p>
 
         <div class="vchips">
           <span class="vchip"><span class="vi">🎁</span> 30-day free trial · no card</span>
@@ -1608,8 +1704,8 @@
         <div class="net-note" style="margin-top:20px"><span class="ic">✨</span> <span>Whatever you pick, we start from your website and FDD — so your locations, fees, and first invoice are pre-built before you finish the next screen.</span></div>
 
         <div class="ob__actions">
-          <button class="btn btn--dark btn--lg" onclick="go(4)">Continue <span class="arrow">→</span></button>
-          <span class="muted-link" onclick="go(4)">Skip — set it all up</span>
+          <button class="btn btn--dark btn--lg" onclick="go(17)">Build my workspace <span class="arrow">→</span></button>
+          <span class="muted-link" onclick="go(17)">Skip — set it all up</span>
         </div>
       </div>
     </div>
@@ -1686,11 +1782,11 @@
 
         <div class="trial-banner pull-ok" style="max-width:620px;margin:24px auto 0;justify-content:center;text-align:left">
           <span class="em">🎁</span>
-          <div>It's <b>free to explore</b> — no card required. You only add billing when you're ready to flip a unit live and actually collect.</div>
+          <div>It's <b>free to explore</b> — no card required. Each setup below comes with a <b>plan Panda already drafted</b>; you review, adjust, and approve.</div>
         </div>
 
         <div class="ob__actions" style="justify-content:center">
-          <button class="btn btn--dark btn--lg" onclick="go(5)">Looks right — let's go <span class="arrow">→</span></button>
+          <button class="btn btn--dark btn--lg" onclick="enterWorkspace()">Enter my command center <span class="arrow">→</span></button>
           <span class="muted-link" onclick="go(11)">Review the fees first</span>
         </div>
       </div>
@@ -1809,9 +1905,11 @@
   screens.forEach(function(s){ names.push(s.dataset.name); });
   var cur = 0;
 
-  // populate jump menu
+  // populate jump menu — deprecated screens (off the click-path) are hidden so
+  // reviewers don't wander into superseded designs; go(i) still reaches them.
   var jump = document.getElementById('pbJump');
   names.forEach(function(n,i){
+    if (screens[i].dataset.deprecated) return;
     var o = document.createElement('option');
     o.value = i; o.textContent = i + ' · ' + n;
     jump.appendChild(o);
@@ -1833,7 +1931,8 @@
     state.locs = []; state.moreLocs = 0; state.locOpen = 3; state.locSold = 0;
     state.fdd = false; state.auv = 0; state.fees = JSON.parse(JSON.stringify(FEE_DEFS));
     state.goal = 'royalties';
-    state.journeys = freshJourneys(); state.netLists = { ops:[], vns:[], tms:[] }; state.insightDismissed = false; state.account = false;
+    state.journeys = freshJourneys(); state.netLists = { ops:[], vns:[], tms:[] }; state.insightDismissed = false; state.account = false; state.billing = false;
+    state.introSeen = {}; hideIntro(); closePlan();
     var fp = document.getElementById('fddPulled'); if (fp) fp.style.display='none';
     var up = document.getElementById('urlPulled'); if (up) up.style.display='none';
     var fb = document.getElementById('fddBtn'); if (fb){ fb.textContent='Upload FDD'; fb.disabled=false; }
@@ -1858,11 +1957,12 @@
     fees: JSON.parse(JSON.stringify(FEE_DEFS)),
     // Round 7 — journey progress that drives the command center
     journeys: { royalties:false, agreements:0, reports:false, prestaged:false,
-                net:{ operators:0, vendors:0, team:0 } },
+                net:{ operators:0, vendors:0, team:0 }, delegated:{} },
     netLists: { ops:[], vns:[], tms:[] },
-    insightDismissed: false, account: false
+    insightDismissed: false, account: false, billing: false,
+    introSeen: {}
   };
-  function freshJourneys(){ return { royalties:false, agreements:0, reports:false, prestaged:false, net:{ operators:0, vendors:0, team:0 } }; }
+  function freshJourneys(){ return { royalties:false, agreements:0, reports:false, prestaged:false, net:{ operators:0, vendors:0, team:0 }, delegated:{} }; }
   function fmt(n){ return Number(n||0).toLocaleString('en-US', {maximumFractionDigits:0}); }
 
   function syncBrand(){
@@ -1888,9 +1988,11 @@
   function setFee(key, patch){ state.fees.forEach(function(f){ if (f.key===key) Object.assign(f, patch); }); }
   function uploadFdd(){
     state.fdd = true; state.auv = 1838909; state.locSold = 310;
+    state.locOpen = 689; // extraction fills the form — the FDD found 689 open
     setFee('Royalty', {rate:8}); setFee('Marketing', {rate:2}); setFee('Technology', {rate:650, cadence:'Weekly'});
     var p = document.getElementById('fddPulled'); if (p) p.style.display = 'block';
     var b = document.getElementById('fddBtn'); if (b){ b.textContent = 'FDD imported ✓'; b.disabled = true; }
+    var lo = document.getElementById('locOpen'); if (lo) lo.value = 689;
   }
   // ----- locations -----
   function generateLocs(n, cap){
@@ -1915,7 +2017,7 @@
     var nLoc = state.locs.length + (state.moreLocs||0); if (!nLoc) nLoc = state.locOpen;
     var td = trialDateStr();
     ['trialDate','trialDate2','successDate','modalDate'].forEach(function(id){ set(id, td); });
-    set('appTrial','Free · no card required');
+    set('appTrial', state.billing ? 'Live · billing added ✓' : 'Free · no card required');
     set('successBrand', state.brand); set('modalBrand', state.brand);
     set('successHandle', state.handle); set('modalHandle', state.handle);
     set('successLocs', nLoc);
@@ -1933,6 +2035,10 @@
     set('payoffLocs', fmt(openN));
     set('payoffSold', fmt(state.locSold || 0));
     var onFees = state.fees.filter(function(f){ return f.on; });
+    // hub FDD provenance pill
+    set('hsFdd', state.fdd
+      ? '📄 Pre-filled from your FDD — fees, ' + fmt(openN + (state.locSold||0)) + ' units & your first invoice'
+      : '📄 Add your FDD anytime — Panda prefills these setups for you');
     set('payoffFees', onFees.length + ' fee' + (onFees.length===1?'':'s'));
     set('payoffFeeList', onFees.map(function(f){ return f.label.split(' ')[0] + ' ' + (f.type==='pct'? f.rate+'%' : '$'+fmt(f.rate)); }).join(' · '));
     var payAnn = 0; onFees.forEach(function(f){ payAnn += annualPerLoc(f); }); payAnn *= openN;
@@ -2006,7 +2112,7 @@
     reports:   { order:['reports','royalties','agreements','network'],
       lede:'You chose insight docs &amp; reports first. Your first update is drafted from your live numbers — set a cadence and Panda auto-drafts it every period.' },
     overview:  { order:['royalties','agreements','reports','network'],
-      lede:'Here’s your whole system, pre-built from your FDD. Knock out these four quick setups in any order — Panda walks you through each one.' }
+      lede:'Here’s your whole system, pre-built from your FDD. Four quick setups in any order — Panda drafted a plan for each; you review and approve.' }
   };
   var JC_DESC = {
     royalties:'Set up your fee templates &amp; product catalog, then auto-collect royalty, marketing &amp; tech fees from every unit.',
@@ -2019,21 +2125,21 @@
     var j = state.journeys, n = nUnits();
     if (key==='royalties') return j.royalties
       ? { cls:'live', txt:'Live · collecting royalties', done:true, cta:'Manage payments' }
-      : { cls:'ready', txt:'Fee catalog built · '+state.fees.filter(function(f){return f.on;}).length+' fee templates ready', done:false, cta:'Set up payments' };
+      : { cls:'ready', txt:'Fee catalog built · '+state.fees.filter(function(f){return f.on;}).length+' fee templates ready', done:false, cta:'Review Panda’s plan' };
     if (key==='agreements'){
       if (j.prestaged) return { cls:'ready', txt:fmt(state.locSold||310)+' agreements drafted · ready to send', done:j.agreements>0, cta:(j.agreements>0?'Send the next':'Review the drafts') };
       return j.agreements>0
         ? { cls:'live', txt:j.agreements+' sent · onboarding starts when signed', done:true, cta:'Send another' }
-        : { cls:'ready', txt:'Templates ready · agreement drafted from your FDD', done:false, cta:'Set up &amp; send' };
+        : { cls:'ready', txt:'Templates ready · agreement drafted from your FDD', done:false, cta:'Review Panda’s plan' };
     }
     if (key==='reports') return j.reports
       ? { cls:'live', txt:'Update published to '+n+' franchisees', done:true, cta:'Write another' }
-      : { cls:'ready', txt:'First update drafted from your live numbers', done:false, cta:'Set a cadence &amp; publish' };
+      : { cls:'ready', txt:'First update drafted from your live numbers', done:false, cta:'Review Panda’s plan' };
     if (key==='network'){
       var net=j.net, total=net.operators+net.vendors+net.team;
       return total>0
         ? { cls:'live', txt:net.operators+' franchisees · '+net.vendors+' vendors · '+net.team+' team', done:net.operators>0, cta:'Grow your network' }
-        : { cls:'ready', txt:n+' locations staged · invite operators, add vendors', done:false, cta:'Build your network' };
+        : { cls:'ready', txt:n+' locations staged · invite operators, add vendors', done:false, cta:'Review Panda’s plan' };
     }
     return { cls:'ready', txt:'', done:false, cta:'Open' };
   }
@@ -2042,12 +2148,16 @@
     var map = GOAL_MAP[state.goal] || GOAL_MAP.overview;
     // The "Start here" cue travels down the checklist to the first journey that
     // isn't done yet — so the copilot always points at the next quick step.
+    var dlgMap = state.journeys.delegated || {};
     var nextTodo = -1;
-    for (var ti=0; ti<map.order.length; ti++){ if (!journeyStatus(map.order[ti]).done){ nextTodo = ti; break; } }
+    for (var ti=0; ti<map.order.length; ti++){ if (!journeyStatus(map.order[ti]).done && !dlgMap[map.order[ti]]){ nextTodo = ti; break; } }
     grid.innerHTML = map.order.map(function(key, idx){
       var meta = JOURNEYS[key], st = journeyStatus(key);
+      var dlg = !st.done && dlgMap[key];
+      if (dlg) st = { cls:'ready', txt:'Sent to your '+dlg+' — I’ll ping you when it’s done', done:false, cta:'Nudge — or take over' };
       var isNext = (idx===nextTodo);
       var badge = st.done ? '<span class="jc-badge dn">✓ Done</span>'
+                : dlg ? '<span class="jc-badge wt">⏳ With your '+dlg+'</span>'
                 : (isNext ? '<span class="jc-badge go">Start here</span>' : '');
       return '<div class="journey-card'+(st.done?' done':(isNext?' start':''))+'" onclick="launchJourney(\''+key+'\','+meta.go+')">'
         + badge
@@ -2110,7 +2220,7 @@
     renderJourneys();
   }
   function dismissInsight(){ state.insightDismissed = true; var ins=document.getElementById('agentInsight'); if(ins) ins.classList.add('gone'); }
-  function runPrompt(){ openConvo(CONVOS[state.goal] ? state.goal : 'reports'); }
+  function runPrompt(){ openPlan(PLANS[state.goal] ? state.goal : 'reports'); }
   window.prestage=prestage; window.dismissInsight=dismissInsight; window.runPrompt=runPrompt;
 
   // ----- Network journey (franchisees + vendors + collaborators) -----
@@ -2196,7 +2306,7 @@
   }
 
   // ----- account-first: create the free-trial workspace, then personalize -----
-  function createAccount(){ state.account = true; go(16); }
+  function createAccount(){ state.account = true; go(4); }
   window.createAccount = createAccount;
   // ----- enter workspace + welcome modal -----
   function enterWorkspace(){ go(9); var m=document.getElementById('welcomeModal'); if (m) m.classList.add('show'); }
@@ -2386,9 +2496,542 @@
     }, 600);
   }
 
-  function openConvo(key){
+  // ===== Round 12: plan mode = cowork question sequence =====
+  // Each journey is a short series of questions (one at a time, visible
+  // progress), then a SUMMARY of the plan to approve, then execution with
+  // live receipts. No chat, no wall-of-decisions. The FDD is never a
+  // prerequisite — it's an in-flow off-ramp that answers the questions for you.
+  function parseContact(s, fallback){
+    var v = (s||'').trim() || fallback;
+    var parts = v.split(/[·,]/).map(function(p){ return p.trim(); });
+    return { name: parts[0] || 'New contact', email: parts[1] || '', raw: v };
+  }
+  var PLANS = {
+    royalties: {
+      title:'Automate fees & royalties', sub:'Panda · a few quick questions',
+      goLive:true,
+      outcome:'Collect every royalty — automatically.',
+      intro:'Answer a few quick questions and I’ll hand you the plan to approve. Nothing runs without your sign-off.',
+      eta:'⏱ Runs in ~15 seconds — nothing sends without your sign-off.',
+      delegate:{ role:'finance lead', email:'finance@sweetlanecookies.com' },
+      offramp:{
+        label:function(){ return state.fdd ? '📄 Use my FDD — answer these for me →' : '📄 Have your FDD? Upload it — I’ll answer these for you →'; },
+        answers:function(){ return { rtype:'pct', rate:'8%', cadence:'Weekly', bundle:'yes', extra:[] }; }
+      },
+      questions:[
+        { key:'rtype', q:'How do you charge your core royalty?',
+          ctx:'Most franchise systems take a percentage of each unit’s sales.',
+          chips:[ {label:'A % of each unit’s sales', value:'pct'}, {label:'A flat fee per unit', value:'flat'} ], pick:'pct' },
+        { key:'rate', type:'text',
+          q:function(a){ return a.rtype==='flat' ? 'What’s the flat amount per unit, per period?' : 'What’s your royalty rate?'; },
+          ctx:'Type it exactly how it reads in your franchise agreement.',
+          placeholder:'e.g. 8%', dflt:function(a){ return a.rtype==='flat' ? '$500' : '8%'; } },
+        { key:'cadence', q:'How often should I collect it?',
+          ctx:'Weekly keeps cash flow steady and matches how units report sales.',
+          chips:['Weekly','Bi-weekly','Monthly'], pick:'Weekly' },
+        { key:'bundle', q:'Collect marketing & technology fees on the same run?',
+          ctx:'Most brands bundle them — one clean pull for franchisees.',
+          chips:[ {label:'Yes — bundle them in', value:'yes'}, {label:'Just royalty for now', value:'no'} ], pick:'yes' },
+        { key:'extra', type:'multi', q:'Any other fees you collect?',
+          ctx:'Optional — add any that apply. They join your catalog with sensible defaults you can edit anytime.',
+          chips:[ {label:'Consultation · $250/mo', value:'Consultation'}, {label:'Training · $500', value:'Training'}, {label:'Transfer fee · $5,000', value:'Transfer'} ] }
+      ],
+      summary:function(a){
+        var rate = a.rtype==='flat' ? (a.rate||'$500')+' flat' : (a.rate||'8%')+' of sales';
+        var rows = [ '<b>'+esc(rate)+' royalty</b>, collected <b>'+(a.cadence||'Weekly').toLowerCase()+'</b> from every connected unit' ];
+        if (a.bundle==='yes') rows.push('<b>Marketing + technology fees</b> bundled on the same run');
+        if (a.extra && a.extra.length) rows.push('<b>'+a.extra.join(' + ')+'</b> fee'+(a.extra.length>1?'s':'')+' added to your catalog');
+        rows.push('<b>Invoice #001</b> drafted and held for your review');
+        rows.push('<b>Deposits</b> route automatically once you connect your bank — I’ll prompt you at go-live');
+        return rows;
+      },
+      exec:function(a){ return [ 'Building your fee catalog',
+        (a.extra && a.extra.length ? 'Adding '+a.extra.length+' more fee template'+(a.extra.length>1?'s':'') : null),
+        'Scheduling '+(a.cadence||'Weekly').toLowerCase()+' collection runs', 'Drafting invoice #001 — held for your review', 'Arming your go-live checklist' ].filter(Boolean); },
+      onFinish:function(a){
+        state.journeys.royalties = true;
+        var rateN = parseFloat(String(a.rate||'8').replace(/[^0-9.]/g,'')) || 8;
+        if (a.rtype==='flat') setFee('Royalty',{ type:'flat', rate:rateN, cadence:a.cadence||'Weekly' });
+        else setFee('Royalty',{ type:'pct', rate:rateN, cadence:a.cadence||'Weekly' });
+        if (a.bundle==='no'){ setFee('Marketing',{on:false}); setFee('Technology',{on:false}); }
+        else { setFee('Marketing',{on:true}); setFee('Technology',{on:true}); }
+        (a.extra || []).forEach(function(x){
+          if (x === 'Consultation') setFee('Consultation', { on:true });
+          else if (!state.fees.some(function(f){ return f.key === x; }))
+            state.fees.push({ key:x, label:(x==='Training' ? 'Training fee' : 'Transfer fee'), on:true, locked:false, type:'flat', rate:(x==='Training' ? 500 : 5000), cadence:(x==='Training' ? 'Monthly' : 'Annually') });
+        });
+        completeTask(/first royalty/i);
+      },
+      done:'💳 Collection is live — your first invoice is drafted and sends automatically on the next cycle.'
+    },
+    agreements: {
+      title:'Send your first agreement', sub:'Panda · a few quick questions',
+      outcome:'Your first agreement, out for signature.',
+      intro:'A few quick questions, then a plan to approve. You’re brand new here, so we’ll build everything from scratch — together.',
+      eta:'⏱ Runs in ~15 seconds — nothing sends without your sign-off.',
+      delegate:{ role:'legal counsel', email:'legal@sweetlanecookies.com' },
+      questions:[
+        { key:'source', q:'Where should the document come from?',
+          ctx:'Start from our lawyer-reviewed gallery, bring your own, or let me draft it from your FDD.',
+          chips:[ {label:'Use a CoverPanda template', value:'gallery'}, {label:'Upload my own document', value:'own'}, {label:'📄 Draft it from my FDD', value:'fdd'} ], pick:'gallery' },
+        { key:'tpl', skipIf:function(a){ return a.source!=='gallery'; },
+          q:'Pick from the template gallery.',
+          ctx:'Starting points you can customize before anything sends.',
+          chips:['Franchise Agreement','Proposal / LOI','Mutual NDA','Onboarding packet'], pick:'Franchise Agreement' },
+        { key:'sig', type:'sigdoc',
+          q:'Preview it — and drop the signature field.',
+          ctx:'This is the document your franchisee receives. Tap the page where they should sign; you can fine-tune it later in the editor.',
+          docTitle:function(a){ return a.source==='own' ? 'Your uploaded document' : (a.source==='fdd' ? 'Franchise Agreement — drafted from your FDD' : (a.tpl||'Franchise Agreement')+' — preview'); } },
+        { key:'recipient', type:'text',
+          q:'Who’s it going to? Add your first contact.',
+          ctx:'No contacts yet — you just signed up. Give me a name and email and I’ll create the contact as we send.',
+          placeholder:'Name · email — e.g. Jordan Smith · jordan@email.com', sample:'Jordan Smith · jordan@email.com' },
+        { key:'terms', q:'How should we handle the terms?',
+          ctx:'I can lock the standard terms, or route the draft through your counsel before anything sends.',
+          chips:[ {label:'Standard terms — send it', value:'standard'}, {label:'Legal reviews it first', value:'legal'} ], pick:'standard' }
+      ],
+      summary:function(a){
+        var c = parseContact(a.recipient, 'Jordan Smith · jordan@email.com');
+        var doc = a.source==='own' ? 'Your <b>uploaded document</b>, prepped for e-sign'
+                : a.source==='fdd' ? '<b>Agreement drafted from your FDD</b> — terms pulled straight from the source'
+                : '<b>'+esc(a.tpl||'Franchise Agreement')+'</b> from the template gallery';
+        return [
+          doc,
+          a.sig==='auto' ? '<b>Signature field</b> auto-placed — adjust anytime in the editor' : '<b>Signature field</b> placed right where you dropped it',
+          '<b>New contact created:</b> '+esc(c.name)+(c.email ? ' · '+esc(c.email) : ''),
+          a.terms==='legal' ? '<b>Legal reviews first</b> — sending holds until they approve' : '<b>Standard terms</b>, ready to send',
+          '<b>E-signature + reminders</b> every 3 days — onboarding starts the moment they sign'
+        ];
+      },
+      exec:function(a){
+        var c = parseContact(a.recipient, 'Jordan Smith · jordan@email.com');
+        return [ 'Creating your first contact — '+c.name,
+          a.source==='own' ? 'Prepping your uploaded document' : (a.source==='fdd' ? 'Drafting the agreement from your FDD' : 'Loading '+(a.tpl||'Franchise Agreement')+' from the gallery'),
+          a.sig==='auto' ? 'Auto-placing the signature field' : 'Pinning your signature field to the page',
+          a.terms==='legal' ? 'Routing the draft to legal — sending holds for their approval' : 'Locking standard terms',
+          'Wiring e-signature, reminders & the onboarding trigger' ];
+      },
+      onFinish:function(a){ state.journeys.agreements++; completeTask(/first agreement/i); },
+      done:'📄 On its way — and onboarding kicks off automatically the moment they sign.'
+    },
+    reports: {
+      title:'Insight docs & reports', sub:'Panda · a few quick questions',
+      outcome:'Your first doc, drafted from live numbers.',
+      intro:'Tell me what you want to create first — the rest of the questions tailor themselves to it.',
+      eta:'⏱ Runs in ~10 seconds — you sign off before anything sends.',
+      delegate:{ role:'ops lead', email:'ops@sweetlanecookies.com' },
+      questions:[
+        { key:'dtype', type:'preview', q:'What do you want to create first?',
+          ctx:'Tap a type to preview it — I’ll tailor the rest of the setup to what you pick.',
+          chips:[ {label:'Sales & royalty performance report', value:'perf'}, {label:'Franchisee update / announcement', value:'update'}, {label:'Compliance & ops report', value:'ops'} ], pick:'perf',
+          previews:{
+            perf:'<div class="rprev"><div class="rt">📊 Sales & royalty performance</div><div class="bars"><div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:92%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:80%"></div></div><div class="row"><span class="c" style="flex:2"></span><span class="c"></span></div><div class="row"><span class="c" style="flex:3"></span><span class="c"></span></div></div>',
+            update:'<div class="rprev"><div class="ban"></div><div class="rt">📣 A note from your brand HQ</div><div class="row"><span class="c" style="flex:3"></span></div><div class="row"><span class="c"></span><span class="c"></span></div><div class="row"><span class="c" style="flex:2"></span></div></div>',
+            ops:'<div class="rprev"><div class="rt">✅ Audit readiness — by location</div><div class="row"><span class="chk on"></span><span class="c" style="flex:2"></span></div><div class="row"><span class="chk on"></span><span class="c"></span></div><div class="row"><span class="chk"></span><span class="c" style="flex:1.5"></span></div></div>'
+          } },
+        { key:'scope', skipIf:function(a){ return a.dtype!=='perf'; },
+          q:'Which view should the report lead with?',
+          ctx:'You can add more views later — this sets the headline.',
+          chips:['Whole-system overview','By region','Top & bottom performers'], pick:'Whole-system overview' },
+        { key:'topic', skipIf:function(a){ return a.dtype!=='update'; },
+          q:'What’s the update about?',
+          ctx:'I’ll draft the announcement copy for you to edit.',
+          chips:['Product launch','Brand milestone','Policy change'], pick:'Product launch' },
+        { key:'focus', skipIf:function(a){ return a.dtype!=='ops'; },
+          q:'What should it track?',
+          ctx:'I’ll build the checklist and pull status from your locations.',
+          chips:['Audit readiness','SOP rollout','Health & safety'], pick:'Audit readiness' },
+        { key:'cadence',
+          q:function(a){ return a.dtype==='update' ? 'Just this once, or a recurring update?' : 'How often should I draft it?'; },
+          ctx:function(a){ return a.dtype==='update' ? 'One-off announcements can become a recurring rhythm anytime.' : 'Monthly is the sweet spot — present without being noisy.'; },
+          chips:function(a){ return a.dtype==='update' ? ['Just this once','Monthly','Quarterly'] : ['Weekly','Monthly','Quarterly']; },
+          pick:function(a){ return a.dtype==='update' ? 'Just this once' : 'Monthly'; } },
+        { key:'audience', q:'Who receives it?',
+          ctx:'Everyone works from the same numbers.',
+          chips:[ {label:'All connected franchisees', value:'all'}, {label:'Franchise owners only', value:'owners'} ], pick:'all' }
+      ],
+      summary:function(a){
+        var what = a.dtype==='update' ? '<b>'+esc(a.topic||'Product launch')+'</b> announcement, drafted for your edit'
+                 : a.dtype==='ops' ? '<b>'+esc(a.focus||'Audit readiness')+'</b> compliance report, tracking every location'
+                 : '<b>Performance report</b> — '+esc((a.scope||'whole-system overview').toLowerCase())+', from your live sales & royalty data';
+        var cad = a.cadence==='Just this once' ? 'Sent <b>once</b> — turn it recurring anytime' : 'Auto-drafted <b>'+(a.cadence||'Monthly').toLowerCase()+'</b> from your live numbers';
+        return [ what, cad,
+          'Sent to <b>'+(a.audience==='owners' ? 'franchise owners' : 'all connected franchisees')+'</b>',
+          '<b>You approve every draft</b> before it goes out' ];
+      },
+      exec:function(a){
+        var first = a.dtype==='update' ? 'Drafting the '+(a.topic||'product launch').toLowerCase()+' announcement'
+                  : a.dtype==='ops' ? 'Building the '+(a.focus||'audit readiness').toLowerCase()+' checklist'
+                  : 'Drafting the report — '+(a.scope||'whole-system overview').toLowerCase();
+        return [ first, 'Wiring it to your live data', 'Building the send list', 'Setting your draft-then-approve loop' ];
+      },
+      onFinish:function(a){ state.journeys.reports = true; completeTask(/first update/i); },
+      done:'📊 Drafted and scheduled — I’ll hold every draft for your review before it sends.'
+    },
+    network: {
+      title:'Grow your network', sub:'Panda · a few quick questions',
+      outcome:'Bring in the people who run it.',
+      intro:'Three quick questions — operators, vendors, and your own team. Every invite carries your brand.',
+      eta:'⏱ Runs in ~10 seconds — invites send from your brand.',
+      delegate:{ role:'head of development', email:'growth@sweetlanecookies.com' },
+      questions:[
+        { key:'op', type:'text',
+          q:'Who runs your first location? Add your first operator.',
+          ctx:'They get their own portal — where they sign agreements and pay royalties.',
+          placeholder:'Name · email — e.g. Maria Lopez · maria@email.com', sample:'Maria Lopez · maria@email.com' },
+        { key:'vendors', q:'Want the starter vendor list?',
+          ctx:'Food & packaging, POS, build-out — the categories every new unit orders from.',
+          chips:[ {label:'Add the starter list', value:'yes'}, {label:'Skip vendors for now', value:'no'} ], pick:'yes' },
+        { key:'team', q:'Bring in your own team?',
+          ctx:'Finance and legal get scoped access to just their steps — banking and agreements.',
+          chips:[ {label:'Invite finance & legal', value:'both'}, {label:'Just me for now', value:'solo'} ], pick:'both' }
+      ],
+      summary:function(a){
+        var c = parseContact(a.op, 'Maria Lopez · maria@email.com');
+        return [ '<b>'+esc(c.name)+'</b> gets a branded portal invite'+(c.email ? ' at <b>'+esc(c.email)+'</b>' : ''),
+          a.vendors==='yes' ? '<b>3 starter vendors</b> added to your approved list' : 'Vendors skipped — add them anytime',
+          a.team==='both' ? '<b>Finance & legal invited</b> with scoped access' : 'Solo for now — invite teammates anytime',
+          'Every invite <b>carries your brand</b> into a new operator’s hands' ];
+      },
+      exec:function(a){
+        var c = parseContact(a.op, 'Maria Lopez · maria@email.com');
+        return [ 'Creating '+c.name+'’s portal & sending the invite',
+          a.vendors==='yes' ? 'Publishing your approved-vendor list' : 'Skipping vendors',
+          a.team==='both' ? 'Sending scoped invites to finance & legal' : 'Keeping it solo' ];
+      },
+      onFinish:function(a){
+        var c = parseContact(a.op, 'Maria Lopez · maria@email.com');
+        if (!state.netLists.ops.some(function(o){ return o.name===c.name; })) state.netLists.ops.push({ name:c.name, email:c.email });
+        if (a.vendors==='yes') addSuggestedVendors();
+        if (a.team==='both'){
+          [['finance@sweetlanecookies.com','Finance'],['legal@sweetlanecookies.com','Legal']].forEach(function(t){
+            if (!state.netLists.tms.some(function(x){ return x.email===t[0]; })) state.netLists.tms.push({ email:t[0], role:t[1] });
+          });
+        }
+        renderNet();
+      },
+      done:'🌐 Invites are out — each one carries your brand into a new operator’s hands.'
+    }
+  };
+
+  var plan = { key:null, def:null, answers:{}, qi:0, phase:'ask', fromFdd:false, locked:false };
+  var planRunSeq = 0; // bumped on every open/approve — in-flight timers from a replaced plan abort silently
+  function optLV(o){ return typeof o==='string' ? {label:o, value:o} : o; }
+  function planEl(id){ return document.getElementById(id); }
+  function resolveQ(q, field){ var v = q[field]; return typeof v==='function' ? v(plan.answers) : v; }
+  function visibleQs(){ return plan.def.questions.filter(function(q){ return !(q.skipIf && q.skipIf(plan.answers)); }); }
+
+  function openPlan(key){
+    var def = PLANS[key];
+    if (!def){ var meta = JOURNEYS[key]; go(meta ? meta.go : 9); return; }
+    planRunSeq++;
+    plan = { key:key, def:def, answers:{}, qi:0, phase:'ask', fromFdd:false, locked:false, sig:null };
+    planEl('planTitle').innerHTML = def.title;
+    set('planSub', def.sub);
+    renderQ();
+    planEl('planBg').classList.add('show');
+  }
+  function closePlan(){ var bg=planEl('planBg'); if (bg) bg.classList.remove('show'); }
+
+  function presumedQs(){
+    // For the progress display, assume Panda's pick for any unanswered question
+    // so the question count reflects the recommended path until the user diverges.
+    var eff = {};
+    Object.keys(plan.answers).forEach(function(k){ eff[k] = plan.answers[k]; });
+    plan.def.questions.forEach(function(q){
+      if (eff[q.key] === undefined && q.pick !== undefined) eff[q.key] = (typeof q.pick==='function' ? q.pick(eff) : q.pick);
+    });
+    return plan.def.questions.filter(function(q){ return !(q.skipIf && q.skipIf(eff)); });
+  }
+  function renderQ(){
+    var def = plan.def, qs = visibleQs();
+    if (plan.qi >= qs.length){ renderSummary(); return; }
+    plan.phase = 'ask';
+    var q = qs[plan.qi];
+    var pqs = presumedQs();
+    var dots = pqs.map(function(_, i){ return '<span class="qdot'+(i<plan.qi?' done':(i===plan.qi?' cur':''))+'"></span>'; }).join('');
+    var pre = plan.qi===0 ? '<div class="plan__pre"><h3>'+def.outcome+'</h3><p>'+def.intro+'</p></div>' : '';
+    var bodyExtra = '';
+    if (q.type === 'preview'){
+      var pSel = plan.answers[q.key] !== undefined ? plan.answers[q.key] : resolveQ(q,'pick');
+      bodyExtra = '<div class="qprev">'+(q.previews[pSel]||'')+'</div>';
+    } else if (q.type === 'sigdoc'){
+      var pin = plan.sig ? '<span class="sigpin" style="left:'+plan.sig.x+'%; top:'+plan.sig.y+'%">✍️ Signature field</span>' : '';
+      bodyExtra = '<div class="qprev"><div class="docprev"><div class="docpage" onclick="planSig(event)">'
+        + '<div class="dt">'+(q.docTitle ? q.docTitle(plan.answers) : 'Document preview')+'</div>'
+        + '<div class="dl mid"></div><div class="dl"></div><div class="dl short"></div><div class="dl"></div><div class="dl mid"></div><div class="dl short"></div>'
+        + '<div class="sigslot">'+(plan.sig ? 'Signature field placed — tap again to move it' : '👆 Tap anywhere on the page to place the signature field')+'</div>'
+        + pin
+        + '</div></div></div>';
+    }
+    planEl('planBody').innerHTML = pre
+      + '<div class="qprog">Question '+(plan.qi+1)+' of '+pqs.length+'<span class="qdots">'+dots+'</span></div>'
+      + '<div class="qq">'+resolveQ(q,'q')+'</div>'
+      + (q.ctx ? '<div class="qctx">'+resolveQ(q,'ctx')+'</div>' : '')
+      + bodyExtra;
+    var foot = '';
+    if (q.type === 'text'){
+      var dflt = q.dflt ? (typeof q.dflt==='function' ? q.dflt(plan.answers) : q.dflt) : '';
+      var prev = plan.answers[q.key] !== undefined ? plan.answers[q.key] : dflt;
+      foot = '<div class="ccompose"><input id="planQIn" class="ccompose__in" value="'+esc(prev||'')+'" placeholder="'+esc(q.placeholder||'Type your answer…')+'" onkeydown="if(event.key===\'Enter\')planText()"><button class="ccompose__send" onclick="planText()" aria-label="Send">→</button></div>';
+    } else if (q.type === 'multi'){
+      var mChips = resolveQ(q,'chips') || [];
+      var mArr = plan.answers[q.key] || [];
+      foot = '<div class="cchips">' + mChips.map(function(c){
+        var lv = optLV(c), sel = mArr.indexOf(lv.value) > -1;
+        return '<button class="cchip'+(sel?' cchip--rec':'')+'" onclick="planToggle(\''+String(lv.value).replace(/'/g,"\\'")+'\')">'+(sel?'✓ ':'＋ ')+lv.label+'</button>';
+      }).join('')
+      + '<button class="cchip cchip--primary" onclick="planNext()">'+(mArr.length ? 'Add '+mArr.length+' & continue →' : 'No other fees — continue →')+'</button></div>';
+    } else if (q.type === 'preview'){
+      var pChips = resolveQ(q,'chips'), pPick = resolveQ(q,'pick');
+      var pSel2 = plan.answers[q.key] !== undefined ? plan.answers[q.key] : pPick;
+      foot = '<div class="cchips">' + pChips.map(function(c){
+        var lv = optLV(c), sel = (lv.value===pSel2), isRec = (lv.value===pPick);
+        return '<button class="cchip'+(sel?' cchip--rec':'')+'" onclick="planPeek(\''+String(lv.value).replace(/'/g,"\\'")+'\')">'+lv.label+(sel&&isRec?'<span class="crec">Panda’s pick</span>':'')+'</button>';
+      }).join('')
+      + '<button class="cchip cchip--primary" onclick="planNext()">Continue with this →</button></div>';
+    } else if (q.type === 'sigdoc'){
+      foot = plan.sig
+        ? '<div class="cchips"><button class="cchip cchip--primary" onclick="planNext()">Looks right — continue →</button></div>'
+        : '<div class="cchips"><button class="cchip" onclick="planSigAuto()">Auto-place it for me →</button></div>';
+    } else {
+      var chips = resolveQ(q,'chips'), pick = resolveQ(q,'pick');
+      var selVal = plan.answers[q.key] !== undefined ? plan.answers[q.key] : pick;
+      foot = '<div class="cchips">' + chips.map(function(c){
+        var lv = optLV(c), sel = (lv.value===selVal), isRec = (lv.value===pick);
+        return '<button class="cchip'+(sel?' cchip--rec':'')+'" onclick="planAnswer(\''+String(lv.value).replace(/'/g,"\\'")+'\')">'+lv.label+(sel&&isRec?'<span class="crec">Panda’s pick</span>':'')+'</button>';
+      }).join('') + '</div>';
+    }
+    var off = def.offramp ? '<span class="muted-link" onclick="planFddSkip()">'+(typeof def.offramp.label==='function'?def.offramp.label():def.offramp.label)+'</span>' : '<span></span>';
+    foot += '<div class="plan__acts2">'+(plan.qi>0 ? '<span class="muted-link" onclick="planBack()">← Back</span>' : '<span class="muted-link" onclick="closePlan()">Not now</span>')+off+'</div>';
+    planEl('planFoot').innerHTML = foot;
+    if (q.type === 'text'){ setTimeout(function(){ var inp=planEl('planQIn'); if (inp){ inp.focus(); try{ inp.select(); }catch(e){} } }, 60); }
+  }
+  function planAnswer(value){
+    var qs = visibleQs(), q = qs[plan.qi]; if (!q) return;
+    plan.answers[q.key] = value;
+    plan.qi++;
+    renderQ();
+  }
+  function planText(){
+    var qs = visibleQs(), q = qs[plan.qi]; if (!q) return;
+    var inp = planEl('planQIn');
+    var v = inp ? inp.value.trim() : '';
+    if (!v) v = q.sample || (q.dflt ? (typeof q.dflt==='function' ? q.dflt(plan.answers) : q.dflt) : '');
+    plan.answers[q.key] = v;
+    plan.qi++;
+    renderQ();
+  }
+  function planBack(){ if (plan.qi > 0){ plan.qi--; renderQ(); } }
+  function planAdjust(){ plan.qi = 0; renderQ(); }
+  function planNext(){
+    var qs = visibleQs(), q = qs[plan.qi]; if (!q) return;
+    if (plan.answers[q.key] === undefined){
+      if (q.type === 'multi') plan.answers[q.key] = [];
+      else { var pk = resolveQ(q,'pick'); if (pk !== undefined) plan.answers[q.key] = pk; }
+    }
+    plan.qi++; renderQ();
+  }
+  function planToggle(v){
+    var qs = visibleQs(), q = qs[plan.qi]; if (!q) return;
+    var arr = plan.answers[q.key] || (plan.answers[q.key] = []);
+    var ix = arr.indexOf(v); if (ix > -1) arr.splice(ix, 1); else arr.push(v);
+    renderQ();
+  }
+  function planPeek(v){
+    var qs = visibleQs(), q = qs[plan.qi]; if (!q) return;
+    plan.answers[q.key] = v; renderQ();
+  }
+  function planSig(ev){
+    var r = ev.currentTarget.getBoundingClientRect();
+    plan.sig = { x: Math.max(8, Math.min(92, Math.round((ev.clientX - r.left) / r.width * 100))),
+                 y: Math.max(10, Math.min(90, Math.round((ev.clientY - r.top) / r.height * 100))) };
+    var qs = visibleQs(), q = qs[plan.qi]; if (q) plan.answers[q.key] = 'placed';
+    renderQ();
+  }
+  function planSigAuto(){
+    plan.sig = { x: 50, y: 86 };
+    var qs = visibleQs(), q = qs[plan.qi]; if (q) plan.answers[q.key] = 'auto';
+    planNext();
+  }
+  function planFddSkip(){
+    var def = plan.def; if (!def || !def.offramp) return;
+    if (!state.fdd){ uploadFdd(); syncAll(); }
+    var fa = def.offramp.answers();
+    Object.keys(fa).forEach(function(k){ plan.answers[k] = fa[k]; });
+    plan.fromFdd = true;
+    plan.qi = visibleQs().length;
+    renderSummary();
+  }
+  function renderSummary(){
+    plan.phase = 'summary';
+    var def = plan.def;
+    var rows = def.summary(plan.answers).map(function(r){ return '<div class="csum-row"><span class="ck">✓</span><span>'+r+'</span></div>'; }).join('');
+    var src = plan.fromFdd
+      ? '📄 Pulled from <b>Sweet-Lane-Cookies-FDD-2025.pdf</b> — review anything before it runs'
+      : '✍️ Built from your answers — adjust anything before it runs';
+    planEl('planBody').innerHTML =
+      '<div class="plan__pre"><h3>Here’s the plan.</h3><p>'+def.outcome+'</p><span class="plan__src">'+src+'</span></div>'
+      + '<div class="csummary" style="margin-top:6px">'+rows+'</div>';
+    planEl('planFoot').innerHTML = '<div class="plan__eta">'+def.eta+'</div>'
+      + '<button class="btn btn--dark btn--lg btn--block" onclick="planApprove()">Approve & run plan <span class="arrow">→</span></button>'
+      + '<div class="plan__acts2"><span class="muted-link" onclick="planAdjust()">← Adjust my answers</span><span class="muted-link" onclick="planDelegate()">Send to my '+def.delegate.role+' →</span></div>';
+  }
+  function planApprove(){
+    if (plan.locked) return;
+    plan.locked = true; plan.phase = 'run';
+    var def = plan.def, answers = plan.answers, planKey = plan.key;
+    var steps = def.exec(answers);
+    var runId = ++planRunSeq;
+    planEl('planBody').innerHTML =
+      '<div class="plan__pre"><h3>Running your plan…</h3><p>You can watch, or close this — I’ll finish either way.</p></div>'
+      + steps.map(function(s, i){
+          return '<div class="pstep" id="pstep'+i+'"><div class="pstep__n" id="pstepN'+i+'">'+(i+1)+'</div><div class="pstep__b"><div class="pstep__t">'+s+'</div><div class="pstep__run" id="pstepR'+i+'"></div></div></div>';
+        }).join('');
+    planEl('planFoot').innerHTML = '<div class="plan__eta" style="margin:2px 0 4px">🐼 Working — each step checks off as it lands.</div>';
+    var i = 0;
+    function runStepAnim(){
+      if (planRunSeq !== runId) return; // a newer plan replaced this one — abort the stale chain
+      if (i >= steps.length){ planFinish(def, answers, planKey); return; }
+      var n = planEl('pstepN'+i), row = planEl('pstep'+i), r = planEl('pstepR'+i);
+      if (n){ n.classList.add('run'); n.textContent = '◌'; }
+      if (row) row.classList.add('running');
+      if (r) r.textContent = '⋯ working';
+      setTimeout(function(){
+        if (planRunSeq !== runId) return;
+        if (n){ n.classList.remove('run'); n.classList.add('ok'); n.textContent = '✓'; }
+        if (r) r.textContent = '✓ done';
+        i++; runStepAnim();
+      }, 620);
+    }
+    runStepAnim();
+  }
+  function planFinish(def, answers, planKey){
+    if (def.onFinish) def.onFinish(answers);
+    if (planKey && state.journeys.delegated) delete state.journeys.delegated[planKey];
+    renderJourneys();
+    var p = setupProgress();
+    var prog = p.done >= p.total
+      ? 'That’s <b>all '+p.total+'</b> done — your franchise system is fully set up. 🎉'
+      : 'That’s <b>'+p.done+' of '+p.total+'</b> on your setup checklist. Pick the next one whenever — there’s a plan waiting for each.';
+    var body = planEl('planBody');
+    body.insertAdjacentHTML('beforeend', '<div class="plan__donecard">'+def.done+'<br><span style="color:var(--muted)">'+prog+'</span></div>');
+    body.scrollTop = body.scrollHeight;
+    // The money-moment journey hands off to the billing value-gate — collection
+    // is configured; adding billing is what flips it from preview to live.
+    planEl('planFoot').innerHTML = (def.goLive && !state.billing)
+      ? '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan();go(7)">Go live — add billing <span class="arrow">→</span></button>'
+        + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="closePlan()">Back to my setup checklist — add billing later</span></div>'
+      : '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my setup checklist <span class="arrow">→</span></button>';
+  }
+  function planDelegate(){
+    var def = plan.def; if (!def) return;
+    state.journeys.delegated[plan.key] = def.delegate.role;
+    renderJourneys();
+    planEl('planBody').innerHTML =
+      '<div class="modal" style="box-shadow:none; padding:26px 6px; max-width:none; animation:none">'
+      + '<div class="check" style="margin:0 auto 16px">✓</div>'
+      + '<h2 style="text-align:center">Sent to your '+def.delegate.role+'.</h2>'
+      + '<p style="text-align:center">I emailed <b>'+def.delegate.email+'</b> these questions with a secure link to finish and approve the plan. I’ll ping you the moment it runs — nothing else is blocked while you wait.</p></div>';
+    planEl('planFoot').innerHTML = '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my checklist</button>';
+  }
+  window.openPlan=openPlan; window.closePlan=closePlan; window.planAnswer=planAnswer; window.planText=planText;
+  window.planBack=planBack; window.planAdjust=planAdjust; window.planFddSkip=planFddSkip;
+  window.planApprove=planApprove; window.planDelegate=planDelegate;
+  window.planNext=planNext; window.planToggle=planToggle; window.planPeek=planPeek;
+  window.planSig=planSig; window.planSigAuto=planSigAuto;
+
+  // ===== Round 10: section-intro modals =====
+  // First visit to a setup → one modal that frames the section: the outcome,
+  // what Panda already prepped (with FDD provenance), a time estimate, and
+  // three micro-paths — start now, do it later, or delegate to a teammate.
+  var INTROS = {
+    royalties: {
+      kick:'💳 Setup · Fees & royalties', time:'~90 seconds · 3 quick questions',
+      title:'Collect every royalty — automatically.',
+      sub:'Invoices draft themselves, send on your schedule, and chase late payments so you never have to.',
+      prep:function(){
+        var fees = state.fees.filter(function(f){ return f.on; }).map(function(f){ return f.label.split(' ')[0]+' '+(f.type==='pct'? f.rate+'%' : '$'+fmt(f.rate)); }).join(' · ');
+        return [
+          '<b>Your fee schedule</b> — '+fees+(state.fdd?', straight from your FDD':' — ready to confirm'),
+          '<b>'+fmt(state.locOpen)+' locations</b>'+(state.locSold?' + '+fmt(state.locSold)+' staged units':'')+' already connected',
+          '<b>Your first invoice</b> — drafted and held for your review'
+        ];
+      },
+      delegate:'finance lead', email:'finance@sweetlanecookies.com'
+    },
+    agreements: {
+      kick:'📄 Setup · Agreements & e-sign', time:'~60 seconds · 2 quick questions',
+      title:'Send your first agreement for signature.',
+      sub:'Pick the document and the recipient — onboarding kicks off automatically the moment they sign.',
+      prep:function(){ return [
+        '<b>Your franchise agreement template</b>'+(state.fdd?' — built from your FDD':' — ready to customize'),
+        state.locSold ? '<b>'+fmt(state.locSold)+' sold-not-open units</b> pre-staged with draft agreements' : '<b>Draft agreements</b> staged for every new unit',
+        '<b>E-signature & reminders</b> — wired up, nothing to configure'
+      ]; },
+      delegate:'legal counsel', email:'legal@sweetlanecookies.com'
+    },
+    reports: {
+      kick:'📊 Setup · Reports & updates', time:'~45 seconds · 3 quick questions',
+      title:'Your franchisee report — auto-drafted.',
+      sub:'Panda drafts it from your live numbers each period and holds it for your sign-off. You approve, it sends.',
+      prep:function(){ return [
+        '<b>Sales & royalty template</b> wired to your live collection data',
+        state.auv ? '<b>AUV benchmark</b> — $'+fmt(state.auv)+' from your FDD (Item 19)' : '<b>Benchmarks</b> — add your AUV or FDD to unlock comparisons',
+        '<b>Send list</b> — every connected franchisee, already addressed'
+      ]; },
+      delegate:'ops lead', email:'ops@sweetlanecookies.com'
+    },
+    network: {
+      kick:'🌐 Setup · Grow your network', time:'~60 seconds · invite as you go',
+      title:'Bring in the people who run it.',
+      sub:'Franchisees get their own portal to sign and pay. Vendors and teammates get just the access they need.',
+      prep:function(){ return [
+        '<b>3 operator invites</b> pre-addressed from your locations',
+        '<b>Vendor & team roles</b> — scoped access, ready to send',
+        '<b>Every invite carries your brand</b> into a new operator’s hands'
+      ]; },
+      delegate:'head of development', email:'growth@sweetlanecookies.com'
+    }
+  };
+  function showIntro(key){
+    var d = INTROS[key]; if (!d) return;
+    var prep = d.prep().map(function(p){ return '<div class="iprep"><span class="ck">✓</span><span>'+p+'</span></div>'; }).join('');
+    var fddRow = state.fdd ? '' : '<div class="ifdd">📄 Have your FDD handy? <span class="link" onclick="introFdd(\''+key+'\')">Drop it in</span> and I’ll prefill this whole section for you.</div>';
+    document.getElementById('introBody').innerHTML =
+      '<span class="ikick">'+d.kick+'</span>'
+      + '<h2>'+d.title+'</h2>'
+      + '<p>'+d.sub+'</p>'
+      + '<div class="iprep-lab">🐼 Panda already prepped:</div>' + prep + fddRow
+      + '<div class="itime">⏱ '+d.time+' — and you can stop anywhere; nothing is lost.</div>'
+      + '<button class="btn btn--dark btn--lg btn--block" onclick="introStart(\''+key+'\')">Set it up with Panda <span class="arrow">→</span></button>'
+      + '<div class="iacts"><span class="muted-link" onclick="introLater()">Not now — keep exploring</span><span class="muted-link" onclick="introDelegate(\''+key+'\')">Send to my '+d.delegate+' →</span></div>';
+    document.getElementById('introModal').classList.add('show');
+  }
+  function hideIntro(){ var m=document.getElementById('introModal'); if (m) m.classList.remove('show'); }
+  function introStart(key){
+    state.introSeen[key] = true; hideIntro();
+    if (CONVOS[key]) openConvo(key, true);
+    else { var meta = JOURNEYS[key]; go(meta ? meta.go : 9); }
+  }
+  function introLater(){ hideIntro(); }
+  function introDelegate(key){
+    var d = INTROS[key]; if (!d) return;
+    state.introSeen[key] = true;
+    document.getElementById('introBody').innerHTML =
+      '<div class="check" style="margin:0 auto 16px">✓</div>'
+      + '<h2 style="text-align:center">Sent to your '+d.delegate+'.</h2>'
+      + '<p style="text-align:center">I emailed <b>'+d.email+'</b> a secure link to just this section. I’ll walk them through it and ping you the moment it’s done — nothing else is blocked while you wait.</p>'
+      + '<button class="btn btn--dark btn--lg btn--block" style="margin-top:20px" onclick="introLater()">Back to my checklist</button>';
+  }
+  function introFdd(key){ uploadFdd(); syncAll(); showIntro(key); }
+  window.showIntro=showIntro; window.introStart=introStart; window.introLater=introLater; window.introDelegate=introDelegate; window.introFdd=introFdd;
+
+  function openConvo(key, skipIntro){
     var def = CONVOS[key];
     if (!def){ var meta = JOURNEYS[key]; go(meta ? meta.go : 9); return; }
+    if (!skipIntro && INTROS[key] && !state.introSeen[key]){ showIntro(key); return; }
+    state.introSeen[key] = true;
     convo = { key:key, def:def, steps:def.steps, i:0, answers:{} };
     convoEl('convoBody').innerHTML = '';
     convoEl('convoFoot').innerHTML = '';
@@ -2493,14 +3136,15 @@
     foot.innerHTML = '<div class="cchips"><button class="cchip cchip--primary" onclick="closeConvo()">Back to my setup checklist →</button></div>';
   }
   function launchJourney(key, screen){
-    // First run → conversational setup. Once a journey is live, the card/chip
-    // opens the full screen, which now serves as the "advanced editor".
-    if (CONVOS[key] && !journeyStatus(key).done) openConvo(key);
+    // First run → Panda's plan (review · adjust · approve · run). Once a journey
+    // is live, the card/chip opens the full screen — the "advanced editor".
+    if (journeyStatus(key).done){ go(screen); return; }
+    if (PLANS[key]) openPlan(key);
     else go(screen);
   }
   function startGuidedSetup(){
     closeWelcome();
-    openConvo(CONVOS[state.goal] ? state.goal : 'royalties');
+    openPlan(PLANS[state.goal] ? state.goal : 'royalties');
   }
   window.openConvo=openConvo; window.closeConvo=closeConvo; window.launchJourney=launchJourney; window.startGuidedSetup=startGuidedSetup;
   window.convoPick=convoPick; window.convoSubmit=convoSubmit; window.convoConnect=convoConnect; window.convoSkipConnect=convoSkipConnect; window.convoFinish=convoFinish;
@@ -2540,7 +3184,7 @@
     completeTask(/first agreement/i);
     window.scrollTo(0,0);
   }
-  function goLive(){ state.journeys.royalties = true; completeTask(/first royalty/i); go(14); }
+  function goLive(){ state.billing = true; state.journeys.royalties = true; completeTask(/first royalty/i); go(9); }
   var rpPublished = false;
   function publishReport(){
     if (!rpPublished){
