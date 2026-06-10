@@ -575,7 +575,10 @@
   .hub-sec .hs-d { font-size: 12.5px; color: var(--muted); flex: 1; }
   .hub-sec .hs-fdd { font-size: 12px; color: var(--muted); background: var(--stone); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
   .predone { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .pd-row { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 13px; }
+  .pd-row { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 13px; cursor: pointer; transition: border-color .15s ease; }
+  .pd-row:hover { border-color: var(--ink); }
+  .pd-row .pd-view { font-size: 11.5px; color: var(--muted-2); }
+  .pd-row:hover .pd-view { color: var(--ink); }
   .pd-row .ck { color: var(--green); font-weight: 700; }
   .pd-by { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #137a40; background: var(--green-soft); padding: 2px 7px; border-radius: 999px; }
   .inv-line { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
@@ -1246,7 +1249,7 @@
             <div class="convo__title" id="planTitle">Panda’s plan</div>
             <div class="convo__sub" id="planSub">Review · adjust · approve</div>
           </div>
-          <span class="plan__mode">Plan mode</span>
+          <span class="plan__mode">Panda proposes · you approve</span>
           <button class="convo__x" onclick="closePlan()" aria-label="Close">✕</button>
         </div>
         <div class="plan__body" id="planBody"></div>
@@ -1284,7 +1287,7 @@
             <div class="agent-t">Welcome back, Jordan — day 2.</div>
             <div class="agent-d">While you were away: <b>Maria viewed the Franchise Agreement</b> · <b>Monday’s royalty run is scheduled</b> · your <b>draft report awaits approval</b>.</div>
             <div class="agent-acts">
-              <button class="btn btn--dark btn--sm" onclick="openPlan('reports')">Approve the draft report <span class="arrow">→</span></button>
+              <button class="btn btn--dark btn--sm" onclick="openPlanAt('reports')">Approve the draft report <span class="arrow">→</span></button>
               <button class="btn btn--light btn--sm" id="nudgeBtn" onclick="nudgeMaria(this)">Nudge Maria</button>
               <span class="muted-link" onclick="openEmailModal()">See the recap email →</span>
               <span class="muted-link" onclick="dismissDay2()">Dismiss</span>
@@ -1315,7 +1318,7 @@
         <!-- Panda command bar -->
         <div class="ai-bar">
           <span class="ai-bar__ic">✨</span>
-          <input class="ai-bar__in" id="aiPrompt" value="Draft this month's royalty update for all my franchisees" aria-label="Ask Panda" />
+          <input class="ai-bar__in" id="aiPrompt" value="Draft this month's royalty update for all my franchisees" aria-label="Ask Panda" onkeydown="if(event.key==='Enter')runPrompt()" />
           <button class="btn btn--dark btn--sm" onclick="runPrompt()">Ask Panda <span class="arrow">→</span></button>
         </div>
         <div class="ai-sugs" id="aiSugs"></div>
@@ -1327,8 +1330,8 @@
           <span class="hs-fdd" id="hsFdd"></span>
         </div>
         <div class="predone">
-          <span class="pd-row"><span class="ck">✓</span> Workspace built — locations, brand &amp; portal structure <span class="pd-by">Panda</span></span>
-          <span class="pd-row"><span class="ck">✓</span> Fee catalog drafted — your rates, ready to confirm <span class="pd-by">Panda</span></span>
+          <span class="pd-row" onclick="go(6)" title="See what Panda built"><span class="ck">✓</span> Workspace built — locations, brand &amp; portal structure <span class="pd-by">Panda</span><span class="pd-view">View →</span></span>
+          <span class="pd-row" onclick="go(11)" title="See what Panda drafted"><span class="ck">✓</span> Fee catalog drafted — your rates, ready to confirm <span class="pd-by">Panda</span><span class="pd-view">View →</span></span>
         </div>
         <div class="journey-grid" id="journeyGrid"></div>
 
@@ -1413,8 +1416,8 @@
         </div>
 
         <div class="ob__actions">
-          <button class="btn btn--dark btn--lg" onclick="go(6)">Confirm &amp; continue <span class="arrow">→</span></button>
-          <span class="muted-link" onclick="go(6)">I'll fine-tune later</span>
+          <button class="btn btn--dark btn--lg" onclick="go(9)">Back to my command center <span class="arrow">→</span></button>
+          <span class="muted-link" onclick="go(6)">Review locations</span>
         </div>
       </div>
     </div>
@@ -1845,26 +1848,13 @@
           <div class="payoff-card hl">
             <div class="pc-ic">📈</div>
             <div class="pc-v" id="payoffColl">Add AUV</div>
-            <div class="pc-l">Projected annual collection</div>
-            <div class="pc-d">System-wide across your open locations</div>
+            <div class="pc-l">Projected weekly collection</div>
+            <div class="pc-d" id="payoffCollSub">System-wide across your open locations</div>
           </div>
         </div>
 
-        <!-- Round 13 · the artifact, not the stat: their first invoice, rendered -->
-        <div class="docprev" style="max-width:420px; margin:26px auto 0; text-align:left">
-          <div class="docpage" style="cursor:default">
-            <div style="display:flex; align-items:center; gap:9px; margin-bottom:12px">
-              <div id="invTile" style="width:26px; height:26px; border-radius:7px; background:var(--brand); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:700; flex:none">S</div>
-              <div>
-                <div class="dt" style="margin:0" id="invBrand">Sweet Lane Cookies</div>
-                <div style="font-size:10.5px; color:var(--muted-2)">Invoice #001 · SLC, UT #1 — drafted, held for your review</div>
-              </div>
-            </div>
-            <div id="invLines"></div>
-            <div class="inv-total" id="invTotal"></div>
-            <div style="margin-top:12px; font-size:10px; color:var(--muted-2); text-align:center">⚡ Sent via CoverPanda — coverpanda.co</div>
-          </div>
-        </div>
+        <!-- Round 13/14 · the artifact, not the stat — switches with the chosen goal -->
+        <div id="payoffArtifact" style="max-width:420px; margin:26px auto 0; text-align:left"></div>
 
         <div class="trial-banner pull-ok" style="max-width:620px;margin:24px auto 0;justify-content:center;text-align:left">
           <span class="em">🎁</span>
@@ -1872,8 +1862,8 @@
         </div>
 
         <div class="ob__actions" style="justify-content:center">
-          <button class="btn btn--dark btn--lg" onclick="enterWorkspace()">Enter my command center <span class="arrow">→</span></button>
-          <span class="muted-link" onclick="go(11)">Review the fees first</span>
+          <button class="btn btn--dark btn--lg" onclick="enterAndPlan()">Review my first plan <span class="arrow">→</span></button>
+          <span class="muted-link" onclick="go(9)">Explore my workspace first</span>
         </div>
       </div>
     </div>
@@ -2018,7 +2008,7 @@
     state.fdd = false; state.auv = 0; state.fees = JSON.parse(JSON.stringify(FEE_DEFS));
     state.goal = 'royalties';
     state.journeys = freshJourneys(); state.netLists = { ops:[], vns:[], tms:[] }; state.insightDismissed = false; state.account = false; state.billing = false;
-    state.introSeen = {}; hideIntro(); closePlan(); closeShareCard(); closeEmailModal(); dismissDay2();
+    state.introSeen = {}; hideIntro(); closePlan(); closeShareCard(); closeEmailModal(); dismissDay2(); delegSnap = {};
     document.documentElement.style.removeProperty('--brand');
     document.documentElement.style.removeProperty('--brand-soft');
     document.body.classList.remove('branded');
@@ -2105,22 +2095,47 @@
     return d.toLocaleDateString('en-US',{month:'long', day:'numeric'});
   }
 
-  // Round 13: the payoff renders the actual first invoice — the user's brand,
-  // their fees, their per-location weekly number — not a stat about it.
-  function renderPayoffInvoice(){
-    var lines = document.getElementById('invLines'); if (!lines) return;
-    var onFees = state.fees.filter(function(f){ return f.on; });
-    var total = 0;
-    lines.innerHTML = onFees.map(function(f){
-      var wk = annualPerLoc(f) / 52; total += wk;
-      var rate = f.label.split(' ')[0] + ' ' + (f.type==='pct' ? f.rate+'%' : '$'+fmt(f.rate));
-      var amt = (f.type==='pct' && !state.auv) ? '—' : '$'+fmt(wk);
-      return '<div class="inv-line"><span>'+rate+'</span><span>'+amt+'</span></div>';
-    }).join('');
-    var tot = document.getElementById('invTotal');
-    if (tot) tot.innerHTML = '<span>Weekly total · per location</span><span>$'+fmt(total)+(state.auv ? '' : ' <i style="font-style:normal; color:var(--muted-2); font-weight:400">+ % fees once AUV is set</i>')+'</span>';
-    set('invBrand', state.brand);
-    var t = document.getElementById('invTile'); if (t) t.textContent = (state.brand[0]||'S').toUpperCase();
+  // Round 13/14: the payoff renders the actual first ARTIFACT — matched to the
+  // goal the user just declared. Royalties → their invoice; agreements → their
+  // drafted agreement; reports → their first report. Never a generic wow.
+  function renderPayoffArtifact(){
+    var box = document.getElementById('payoffArtifact'); if (!box) return;
+    var ini = (state.brand[0]||'S').toUpperCase();
+    function head(sub){
+      return '<div style="display:flex; align-items:center; gap:9px; margin-bottom:12px">'
+        + '<div style="width:26px; height:26px; border-radius:7px; background:var(--brand); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:700; flex:none">'+ini+'</div>'
+        + '<div><div class="dt" style="margin:0">'+esc(state.brand)+'</div>'
+        + '<div style="font-size:10.5px; color:var(--muted-2)">'+sub+'</div></div></div>';
+    }
+    var foot = '<div style="margin-top:12px; font-size:10px; color:var(--muted-2); text-align:center">⚡ Sent via CoverPanda — coverpanda.co</div>';
+    var inner;
+    if (state.goal === 'agreements'){
+      inner = head('Franchise Agreement — drafted'+(state.fdd ? ' from your FDD' : '')+', ready to send')
+        + '<div class="dl mid"></div><div class="dl"></div><div class="dl short"></div><div class="dl"></div><div class="dl mid"></div>'
+        + '<div class="sigslot">✍️ Signature field ready — you’ll place it during setup</div>' + foot;
+    } else if (state.goal === 'reports'){
+      inner = head('Sales & royalty performance — first draft, from your live numbers')
+        + '<div class="rprev" style="border:0; padding:0; box-shadow:none; max-width:none">'
+        + '<div class="bars"><div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:92%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:80%"></div></div>'
+        + '<div class="row"><span class="c" style="flex:2"></span><span class="c"></span></div><div class="row"><span class="c" style="flex:3"></span><span class="c"></span></div>'
+        + '</div>' + foot;
+    } else {
+      var onFees = state.fees.filter(function(f){ return f.on; });
+      var total = 0;
+      var lines = onFees.map(function(f){
+        var wk = annualPerLoc(f) / 52; total += wk;
+        var rate = f.label.split(' ')[0] + ' ' + (f.type==='pct' ? f.rate+'%' : '$'+fmt(f.rate));
+        var amt = (f.type==='pct' && !state.auv) ? '—' : '$'+fmt(wk);
+        return '<div class="inv-line"><span>'+rate+'</span><span>'+amt+'</span></div>';
+      }).join('');
+      var n = state.locOpen || 0;
+      var sys = state.auv ? '<div style="margin-top:8px; font-size:11px; color:var(--muted-2); text-align:right">× '+fmt(n)+' locations ≈ <b>$'+fmt(total*n)+'/week</b> system-wide</div>' : '';
+      inner = head('Invoice #001 · SLC, UT #1 — drafted, held for your review')
+        + lines
+        + '<div class="inv-total"><span>Weekly total · per location</span><span>$'+fmt(total)+(state.auv ? '' : ' <i style="font-style:normal; color:var(--muted-2); font-weight:400">+ % fees once AUV is set</i>')+'</span></div>'
+        + sys + foot;
+    }
+    box.innerHTML = '<div class="docprev"><div class="docpage" style="cursor:default">'+inner+'</div></div>';
   }
   function syncAll(){
     if (cur===6 && state.locs.length===0 && state.locOpen>0) generateLocs(state.locOpen, 8);
@@ -2145,7 +2160,7 @@
     set('payoffLocs', fmt(openN));
     set('payoffSold', fmt(state.locSold || 0));
     var onFees = state.fees.filter(function(f){ return f.on; });
-    renderPayoffInvoice();
+    renderPayoffArtifact();
     // hub FDD provenance pill
     set('hsFdd', state.fdd
       ? '📄 Pre-filled from your FDD — fees, ' + fmt(openN + (state.locSold||0)) + ' units & your first invoice'
@@ -2153,7 +2168,9 @@
     set('payoffFees', onFees.length + ' fee' + (onFees.length===1?'':'s'));
     set('payoffFeeList', onFees.map(function(f){ return f.label.split(' ')[0] + ' ' + (f.type==='pct'? f.rate+'%' : '$'+fmt(f.rate)); }).join(' · '));
     var payAnn = 0; onFees.forEach(function(f){ payAnn += annualPerLoc(f); }); payAnn *= openN;
-    set('payoffColl', state.auv ? '$'+fmt(payAnn) : 'Add AUV');
+    // Canonical money frame: weekly system-wide leads; annual is the secondary
+    set('payoffColl', state.auv ? '$'+fmt(payAnn/52) : 'Add AUV');
+    set('payoffCollSub', state.auv ? '≈ $'+fmt(payAnn)+' annually · system-wide' : 'System-wide across your open locations');
     set('opStaged', 3);
     renderLocs(); renderFeeUi(); recalcCollection();
     if (cur===9) renderJourneys();
@@ -2234,9 +2251,14 @@
   function nUnits(){ return (state.locs.length + (state.moreLocs||0)) || state.locOpen || 0; }
   function journeyStatus(key){
     var j = state.journeys, n = nUnits();
-    if (key==='royalties') return j.royalties
-      ? { cls:'live', txt:'Live · collecting royalties', done:true, cta:'Manage payments' }
-      : { cls:'ready', txt:'Fee catalog built · '+state.fees.filter(function(f){return f.on;}).length+' fee templates ready', done:false, cta:'Review Panda’s plan' };
+    if (key==='royalties'){
+      // State truth: "collecting" requires billing. Setup-done without billing
+      // is CONFIGURED — staged, not live. Never claim money moves when it can't.
+      if (j.royalties) return state.billing
+        ? { cls:'live', txt:'Live · collecting royalties', done:true, cta:'Manage payments' }
+        : { cls:'ready', txt:'Configured — add billing to go live', done:true, cta:'Go live — add billing' };
+      return { cls:'ready', txt:'Fee catalog built · '+state.fees.filter(function(f){return f.on;}).length+' fee templates ready', done:false, cta:'Review Panda’s plan' };
+    }
     if (key==='agreements'){
       if (j.prestaged) return { cls:'ready', txt:fmt(state.locSold||310)+' agreements drafted · ready to send', done:j.agreements>0, cta:(j.agreements>0?'Send the next':'Review the drafts') };
       return j.agreements>0
@@ -2333,7 +2355,13 @@
     renderJourneys();
   }
   function dismissInsight(){ state.insightDismissed = true; var ins=document.getElementById('agentInsight'); if(ins) ins.classList.add('gone'); }
-  function runPrompt(){ openPlan(PLANS[state.goal] ? state.goal : 'reports'); }
+  function runPrompt(){
+    // #12: the command bar honors its input — the opened plan carries the ask
+    var ip = document.getElementById('aiPrompt');
+    var t = ip ? ip.value.trim() : '';
+    openPlan(PLANS[state.goal] ? state.goal : 'reports');
+    if (t) set('planSub', '“' + (t.length > 52 ? t.slice(0, 52) + '…' : t) + '”');
+  }
   window.prestage=prestage; window.dismissInsight=dismissInsight; window.runPrompt=runPrompt;
 
   // ----- Network journey (franchisees + vendors + collaborators) -----
@@ -2422,7 +2450,11 @@
   function createAccount(){ state.account = true; go(4); }
   window.createAccount = createAccount;
   // ----- enter workspace + welcome modal -----
-  function enterWorkspace(){ go(9); var m=document.getElementById('welcomeModal'); if (m) m.classList.add('show'); }
+  // Round 14 · #4: the welcome modal is retired from the flow — the payoff
+  // screen orients, and its CTA opens the first plan directly. One beat, not three.
+  function enterWorkspace(){ go(9); }
+  function enterAndPlan(){ go(9); openPlan(PLANS[state.goal] ? state.goal : 'royalties'); }
+  window.enterAndPlan = enterAndPlan;
   function closeWelcome(){ var m=document.getElementById('welcomeModal'); if (m) m.classList.remove('show'); }
   function bookCall(el){ if (el){ el.textContent='Scheduler opening ✓'; el.disabled=true; } var n=document.getElementById('bookCallNote'); if (n) n.style.display='block'; }
   window.bookCall = bookCall;
@@ -2675,7 +2707,9 @@
         });
         completeTask(/first royalty/i);
       },
-      done:'💳 Collection is live — your first invoice is drafted and sends automatically on the next cycle.'
+      done:function(){ return state.billing
+        ? '💳 Collection is <b>live</b> — your first invoice sends automatically on the next cycle.'
+        : '💳 Collection is <b>configured</b> — everything’s staged and waiting. Add billing and it goes live.'; }
     },
     agreements: {
       title:'Send your first agreement', sub:'Panda · a few quick questions',
@@ -2705,13 +2739,14 @@
       ],
       summary:function(a){
         var c = parseContact(a.recipient, 'Jordan Smith · jordan@email.com');
+        var sampled = c.raw === 'Jordan Smith · jordan@email.com';
         var doc = a.source==='own' ? 'Your <b>uploaded document</b>, prepped for e-sign'
                 : a.source==='fdd' ? '<b>Agreement drafted from your FDD</b> — terms pulled straight from the source'
                 : '<b>'+esc(a.tpl||'Franchise Agreement')+'</b> from the template gallery';
         return [
           doc,
           a.sig==='auto' ? '<b>Signature field</b> auto-placed — adjust anytime in the editor' : '<b>Signature field</b> placed right where you dropped it',
-          '<b>New contact created:</b> '+esc(c.name)+(c.email ? ' · '+esc(c.email) : ''),
+          '<b>New contact created:</b> '+esc(c.name)+(c.email ? ' · '+esc(c.email) : '')+(sampled ? ' <span style="color:var(--muted-2)">(sample — replace anytime)</span>' : ''),
           a.terms==='legal' ? '<b>Legal reviews first</b> — sending holds until they approve' : '<b>Standard terms</b>, ready to send',
           '<b>E-signature + reminders</b> every 3 days — onboarding starts the moment they sign'
         ];
@@ -2760,7 +2795,9 @@
           chips:function(a){ return a.dtype==='update' ? ['Just this once','Monthly','Quarterly'] : ['Weekly','Monthly','Quarterly']; },
           pick:function(a){ return a.dtype==='update' ? 'Just this once' : 'Monthly'; } },
         { key:'audience', q:'Who receives it?',
-          ctx:'Everyone works from the same numbers.',
+          ctx:function(){ return (state.journeys.net.operators>0)
+            ? 'Everyone works from the same numbers.'
+            : 'No franchisees connected yet — that’s fine. It queues and sends automatically as they join.'; },
           chips:[ {label:'All connected franchisees', value:'all'}, {label:'Franchise owners only', value:'owners'} ], pick:'all' }
       ],
       summary:function(a){
@@ -2768,8 +2805,11 @@
                  : a.dtype==='ops' ? '<b>'+esc(a.focus||'Audit readiness')+'</b> compliance report, tracking every location'
                  : '<b>Performance report</b> — '+esc((a.scope||'whole-system overview').toLowerCase())+', from your live sales & royalty data';
         var cad = a.cadence==='Just this once' ? 'Sent <b>once</b> — turn it recurring anytime' : 'Auto-drafted <b>'+(a.cadence||'Monthly').toLowerCase()+'</b> from your live numbers';
+        var aud = (a.audience==='owners' ? 'franchise owners' : 'all connected franchisees');
         return [ what, cad,
-          'Sent to <b>'+(a.audience==='owners' ? 'franchise owners' : 'all connected franchisees')+'</b>',
+          (state.journeys.net.operators>0)
+            ? 'Sent to <b>'+aud+'</b>'
+            : 'Queued for <b>'+aud+'</b> — 0 connected today; it sends as they join',
           '<b>You approve every draft</b> before it goes out' ];
       },
       exec:function(a){
@@ -2779,7 +2819,9 @@
         return [ first, 'Wiring it to your live data', 'Building the send list', 'Setting your draft-then-approve loop' ];
       },
       onFinish:function(a){ state.journeys.reports = true; completeTask(/first update/i); },
-      done:'📊 Drafted and scheduled — I’ll hold every draft for your review before it sends.'
+      done:function(){ return (state.journeys.net.operators>0)
+        ? '📊 Drafted and scheduled — I’ll hold every draft for your review before it sends.'
+        : '📊 Drafted and queued — it sends as franchisees join. The <b>Grow your network</b> setup invites your first one.'; }
     },
     network: {
       title:'Grow your network', sub:'Panda · a few quick questions',
@@ -2801,7 +2843,8 @@
       ],
       summary:function(a){
         var c = parseContact(a.op, 'Maria Lopez · maria@email.com');
-        return [ '<b>'+esc(c.name)+'</b> gets a branded portal invite'+(c.email ? ' at <b>'+esc(c.email)+'</b>' : ''),
+        var sampled = c.raw === 'Maria Lopez · maria@email.com';
+        return [ '<b>'+esc(c.name)+'</b> gets a branded portal invite'+(c.email ? ' at <b>'+esc(c.email)+'</b>' : '')+(sampled ? ' <span style="color:var(--muted-2)">(sample — replace anytime)</span>' : ''),
           a.vendors==='yes' ? '<b>3 starter vendors</b> approved — each gets an invite to claim their profile' : 'Vendors skipped — add them anytime',
           a.team==='both' ? '<b>Finance & legal invited</b> with scoped access' : 'Solo for now — invite teammates anytime',
           'Every invite <b>carries your brand</b> into a new operator’s hands' ];
@@ -2829,6 +2872,7 @@
 
   var plan = { key:null, def:null, answers:{}, qi:0, phase:'ask', fromFdd:false, locked:false };
   var planRunSeq = 0; // bumped on every open/approve — in-flight timers from a replaced plan abort silently
+  var delegSnap = {}; // #10: answers snapshot per delegated journey, so take-over resumes at the summary
   function optLV(o){ return typeof o==='string' ? {label:o, value:o} : o; }
   function planEl(id){ return document.getElementById(id); }
   function resolveQ(q, field){ var v = q[field]; return typeof v==='function' ? v(plan.answers) : v; }
@@ -2841,9 +2885,38 @@
     plan = { key:key, def:def, answers:{}, qi:0, phase:'ask', fromFdd:false, locked:false, sig:null };
     planEl('planTitle').innerHTML = def.title;
     set('planSub', def.sub);
+    // #8: FDD uploaders aren't interrogated — their plan opens at the prefilled
+    // summary ("I answered these from your FDD"); questions become the fallback
+    // via "← Adjust my answers".
+    if (state.fdd && def.offramp){
+      var fa = def.offramp.answers();
+      Object.keys(fa).forEach(function(k){ plan.answers[k] = fa[k]; });
+      plan.fromFdd = true;
+      plan.qi = visibleQs().length;
+    }
     renderQ();
     planEl('planBg').classList.add('show');
   }
+  // #9/#10: open a plan directly at its summary with answers pre-resolved —
+  // for "approve the draft" deep-links and delegation take-over.
+  function openPlanAt(key, answers){
+    var def = PLANS[key];
+    if (!def){ openPlan(key); return; }
+    planRunSeq++;
+    plan = { key:key, def:def, answers:{}, qi:0, phase:'summary', fromFdd:false, locked:false, sig:null };
+    if (answers) Object.keys(answers).forEach(function(k){ plan.answers[k] = answers[k]; });
+    def.questions.forEach(function(q){
+      if (plan.answers[q.key] === undefined && q.pick !== undefined){
+        plan.answers[q.key] = (typeof q.pick==='function' ? q.pick(plan.answers) : q.pick);
+      }
+    });
+    plan.qi = visibleQs().length;
+    planEl('planTitle').innerHTML = def.title;
+    set('planSub', def.sub);
+    renderSummary();
+    planEl('planBg').classList.add('show');
+  }
+  window.openPlanAt = openPlanAt;
   function closePlan(){ var bg=planEl('planBg'); if (bg) bg.classList.remove('show'); }
 
   function presumedQs(){
@@ -3022,25 +3095,30 @@
   function planFinish(def, answers, planKey){
     if (def.onFinish) def.onFinish(answers);
     if (planKey && state.journeys.delegated) delete state.journeys.delegated[planKey];
+    if (planKey) delete delegSnap[planKey];
     renderJourneys();
     var p = setupProgress();
     var prog = p.done >= p.total
       ? 'That’s <b>all '+p.total+'</b> done — your franchise system is fully set up. 🎉'
       : 'That’s <b>'+p.done+' of '+p.total+'</b> on your setup checklist. Pick the next one whenever — there’s a plan waiting for each.';
     // Round 13 · the money moment: projected revenue becomes a SCHEDULED run
-    // with a date and a dollar figure — the first-strike value moment.
+    // with a date and a dollar figure. State truth: it only says "run" once
+    // billing exists — before that it's "ready to run".
     var money = '';
     if (planKey === 'royalties'){
       var d = new Date(); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); // next Monday
       var dateStr = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
       var n = state.locOpen || 0, wk = 0;
       state.fees.forEach(function(f){ wk += annualPerLoc(f); }); wk = wk * n / 52;
+      var lead = state.billing ? '💰 First royalty run: ' : '💰 Ready to run ';
+      var tail = state.billing ? '' : ' — goes live the moment you add billing';
       money = state.auv
-        ? '<div style="margin-top:10px; font-size:14px">💰 First royalty run: <b>'+dateStr+'</b> · est. <b>$'+fmt(wk)+'</b> across <b>'+fmt(n)+' units</b></div>'
-        : '<div style="margin-top:10px; font-size:14px">💰 First royalty run: <b>'+dateStr+'</b> across <b>'+fmt(n)+' units</b> — add your AUV to see the estimated amount</div>';
+        ? '<div style="margin-top:10px; font-size:14px">'+lead+'<b>'+dateStr+'</b> · est. <b>$'+fmt(wk)+'</b> across <b>'+fmt(n)+' units</b>'+tail+'</div>'
+        : '<div style="margin-top:10px; font-size:14px">'+lead+'<b>'+dateStr+'</b> across <b>'+fmt(n)+' units</b>'+tail+'</div>';
     }
+    var doneTxt = typeof def.done==='function' ? def.done() : def.done;
     var body = planEl('planBody');
-    body.insertAdjacentHTML('beforeend', '<div class="plan__donecard">'+def.done+money+'<br><span style="color:var(--muted)">'+prog+'</span></div>');
+    body.insertAdjacentHTML('beforeend', '<div class="plan__donecard">'+doneTxt+money+'<br><span style="color:var(--muted)">'+prog+'</span></div>');
     body.scrollTop = body.scrollHeight;
     // Foot branching — the all-done celebration (share card) outranks the
     // goLive hand-off: it's the rarer, more valuable moment. goLive stays on
@@ -3051,11 +3129,44 @@
         + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="closePlan()">Back to my setup checklist</span></div>';
     } else {
       planEl('planFoot').innerHTML = (def.goLive && !state.billing)
-        ? '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan();go(7)">Go live — add billing <span class="arrow">→</span></button>'
+        ? '<button class="btn btn--dark btn--lg btn--block" onclick="planBilling()">Go live — add billing <span class="arrow">→</span></button>'
           + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="closePlan()">Back to my setup checklist — add billing later</span></div>'
         : '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my setup checklist <span class="arrow">→</span></button>';
     }
   }
+  // Round 14 · #1/#7: billing is the LAST STEP of the money journey, inline in
+  // the plan overlay — not a separate screen hop. $0 today; configured → LIVE.
+  function planBilling(){
+    var bg = planEl('planBg');
+    if (!bg.classList.contains('show')){
+      planEl('planTitle').innerHTML = 'Automate fees & royalties';
+      set('planSub', 'Panda · go live');
+      bg.classList.add('show');
+    }
+    planEl('planBody').innerHTML =
+      '<div class="plan__pre"><h3>Flip it live.</h3><p><b>$0 today.</b> Collection is configured and staged — adding billing is what lets real money move. You won’t be charged until <b>'+trialDateStr()+'</b>, and you can cancel in one click.</p></div>'
+      + '<div class="field"><label>Cardholder name</label><input class="input" value="Jordan Reyes" /></div>'
+      + '<div class="field"><label>Card number</label><input class="input" value="4242 4242 4242 4242" /></div>'
+      + '<div class="cc-2"><div class="field"><label>Expiry</label><input class="input" value="04 / 28" /></div><div class="field"><label>CVC</label><input class="input" value="123" /></div></div>'
+      + '<div class="qctx">🔒 Secured by Stripe · $99/mo after the trial + $20 per live unit — never for setup. Demo only; no real card is charged.</div>';
+    planEl('planFoot').innerHTML =
+      '<button class="btn btn--dark btn--lg btn--block" onclick="planGoLive()">Go live <span class="arrow">→</span></button>'
+      + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="closePlan()">Not yet — back to my checklist</span></div>';
+  }
+  function planGoLive(){
+    state.billing = true;
+    syncAll(); renderJourneys();
+    var d = new Date(); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7));
+    var dateStr = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+    var n = state.locOpen || 0, wk = 0;
+    state.fees.forEach(function(f){ wk += annualPerLoc(f); }); wk = wk * n / 52;
+    planEl('planBody').innerHTML =
+      '<div class="plan__pre" style="text-align:center"><div class="check" style="margin:0 auto 16px">✓</div><h3>You’re live.</h3>'
+      + '<p>Collection is on. First royalty run: <b>'+dateStr+'</b>'+(state.auv ? ' · est. <b>$'+fmt(wk)+'</b> across <b>'+fmt(n)+' units</b>' : '')+'. Every invoice is held for your review before it sends.</p></div>';
+    planEl('planFoot').innerHTML = '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my setup checklist <span class="arrow">→</span></button>';
+  }
+  window.planBilling = planBilling; window.planGoLive = planGoLive;
+
   function openShareCard(){
     closePlan(); // .modal-bg (z 900) renders under the plan overlay (z 950)
     set('shareBrand', state.brand);
@@ -3091,6 +3202,7 @@
   function planDelegate(){
     var def = plan.def; if (!def) return;
     state.journeys.delegated[plan.key] = def.delegate.role;
+    delegSnap[plan.key] = JSON.parse(JSON.stringify(plan.answers));
     renderJourneys();
     planEl('planBody').innerHTML =
       '<div class="modal" style="box-shadow:none; padding:26px 6px; max-width:none; animation:none">'
@@ -3317,7 +3429,11 @@
   function launchJourney(key, screen){
     // First run → Panda's plan (review · adjust · approve · run). Once a journey
     // is live, the card/chip opens the full screen — the "advanced editor".
+    if (key==='royalties' && journeyStatus(key).done && !state.billing){ planBilling(); return; }
     if (journeyStatus(key).done){ go(screen); return; }
+    // #10: taking over a delegated journey resumes at the summary with the
+    // answers as they stood at delegation — never back to question 1.
+    if (state.journeys.delegated && state.journeys.delegated[key] && delegSnap[key]){ openPlanAt(key, delegSnap[key]); return; }
     if (PLANS[key]) openPlan(key);
     else go(screen);
   }
