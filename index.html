@@ -68,6 +68,26 @@
   #protobar .pb-tag {
     display: inline-flex; align-items: center; gap: 7px; font-weight: 600;
     letter-spacing: .02em; text-transform: uppercase; font-size: 11px; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto;
+  }
+  #protobar .pb-step { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+  /* Round 15 · mobile pass: the bar must never set the document's min-width
+     or wrap over content — on phones it collapses to step + controls. */
+  @media (max-width: 760px) {
+    #protobar { gap: 8px; padding: 0 10px; flex-wrap: nowrap; overflow: hidden; }
+    #protobar .pb-tag { display: none; }
+    #protobar select { max-width: 34vw; min-width: 0; flex: 0 1 auto; }
+    #protobar button { padding: 6px 9px; white-space: nowrap; }
+  }
+  @media (max-width: 480px) {
+    #protobar .pb-step { display: none; }
+  }
+  /* Round 15 · plan header on phones: badge drops below the title instead of
+     crushing it to one character per line. */
+  @media (max-width: 600px) {
+    .convo__head { flex-wrap: wrap; }
+    .convo__ht { min-width: 150px; }
+    .plan__mode { order: 5; flex-basis: 100%; margin-left: 50px; width: max-content; }
   }
   #protobar .pb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
   #protobar .pb-spacer { flex: 1; }
@@ -218,6 +238,26 @@
   .proj .prow .v { text-align: right; font-variant-numeric: tabular-nums; }
   .pull-ok { background: var(--green-soft); color: #137a40; }
   /* welcome modal */
+  /* Round 17 · Harvey-grade validation: inline, conversational, never a wall */
+  .qerr { display: flex; gap: 9px; align-items: flex-start; background: var(--amber-soft); border-radius: 12px; padding: 11px 14px; margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); animation: rise .25s ease; }
+  .qerr.hard { background: var(--ember-soft, #fdece6); }
+  .qerr .qe-ic { flex: none; margin-top: 1px; }
+  .qerr b { color: var(--ink); }
+  .qerr .qe-acts { display: flex; gap: 12px; margin-top: 7px; flex-wrap: wrap; }
+  .qerr .qe-acts .mlk { font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer; text-decoration: underline; }
+  @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  /* Round 16 · Glean grounding: page-level provenance + extraction review */
+  .provchip { display: inline-block; font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: 0; color: var(--muted-2); background: var(--panel); border-radius: 6px; padding: 2px 7px; margin-left: 7px; white-space: nowrap; vertical-align: 1px; }
+  .xrow { display: flex; align-items: center; gap: 11px; padding: 11px 2px; border-bottom: 1px solid var(--border); text-align: left; }
+  .xrow:last-child { border-bottom: 0; }
+  .xrow .xi { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--green-soft, #e7f7ee); color: var(--green); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .xrow.warn .xi { background: var(--amber-soft); color: var(--amber); }
+  .xrow .xb { flex: 1; min-width: 0; }
+  .xrow .xt { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .xrow .xd { font-size: 12px; color: var(--muted); margin-top: 1px; line-height: 1.45; }
+  .xrow .xpick { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+  .xrow .xpick button { font-family: var(--font); font-size: 12px; font-weight: 600; border: 1.5px solid var(--field, #e7e3dd); background: var(--card); border-radius: 999px; padding: 5px 11px; cursor: pointer; color: var(--ink-soft); }
+  .xrow .xpick button.sel { background: var(--ink); border-color: var(--ink); color: #fff; }
   .modal-bg { position: fixed; inset: 0; background: rgba(20,18,16,.45); backdrop-filter: blur(3px); z-index: 900; display: none; align-items: center; justify-content: center; padding: 24px; }
   .modal-bg.show { display: flex; animation: fade .25s ease; }
   .modal { background: var(--card); border-radius: 22px; box-shadow: 0 24px 80px -20px rgba(0,0,0,.4); max-width: 460px; width: 100%; padding: 36px 32px; text-align: center; position: relative; animation: pop .32s var(--spring); }
@@ -295,26 +335,29 @@
   .rprev .chk.on { background: var(--green); border-color: var(--green); }
   .rprev .ban { height: 36px; border-radius: 8px; background: linear-gradient(120deg, #ffd9a8, #ff9d66); margin-bottom: 10px; }
 
-  /* ---------- Plan picker ---------- */
+  /* ---------- Plan picker ----------
+     Scoped under .plans — the bare `.plan` class is the plan-mode sheet (Round 11);
+     sharing the selector gave pricing cards the sheet's overflow:hidden (clipping
+     their -11px badges) and gave the sheet 26px of phantom padding. */
   .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
-  .plan { border: 1px solid var(--border); border-radius: 18px; padding: 26px; background: #fff; position: relative; transition: border .15s ease, box-shadow .15s ease; }
-  .plan.pop { border-color: var(--ink); box-shadow: var(--shadow-card); }
-  .plan .badge { position: absolute; top: -11px; left: 26px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; letter-spacing: .01em; }
-  .plan .badge.blue { background: var(--blue); }
-  .plan .ptag { font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); display: inline-block; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-  .plan .ptag.blue { color: var(--blue); background: var(--blue-soft); }
-  .plan h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-  .plan .pfor { color: var(--muted); font-size: 13.5px; margin-top: 4px; min-height: 38px; }
-  .plan .price { margin: 14px 0 4px; }
-  .plan .price b { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
-  .plan .price span { color: var(--muted); font-size: 14px; }
-  .plan .per { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-  .plan ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0 22px; }
-  .plan li { font-size: 13.5px; color: var(--ink-soft); display: flex; gap: 9px; line-height: 1.4; }
-  .plan li .ck { color: var(--green); flex: none; font-weight: 700; }
-  .plan li.off { color: var(--muted-2); }
-  .plan li.off .ck { color: var(--muted-2); }
-  .plan .grp-lbl { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); margin: 4px 0 -2px; }
+  .plans .plan { width: auto; max-width: none; max-height: none; display: block; overflow: visible; animation: none; box-shadow: none; border: 1px solid var(--border); border-radius: 18px; padding: 26px; background: #fff; position: relative; transition: border .15s ease, box-shadow .15s ease; }
+  .plans .plan.pop { border-color: var(--ink); box-shadow: var(--shadow-card); }
+  .plans .plan .badge { position: absolute; top: -11px; left: 26px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; letter-spacing: .01em; }
+  .plans .plan .badge.blue { background: var(--blue); }
+  .plans .plan .ptag { font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); display: inline-block; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .plans .plan .ptag.blue { color: var(--blue); background: var(--blue-soft); }
+  .plans .plan h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .plans .plan .pfor { color: var(--muted); font-size: 13.5px; margin-top: 4px; min-height: 38px; }
+  .plans .plan .price { margin: 14px 0 4px; }
+  .plans .plan .price b { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+  .plans .plan .price span { color: var(--muted); font-size: 14px; }
+  .plans .plan .per { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .plans .plan ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0 22px; }
+  .plans .plan li { font-size: 13.5px; color: var(--ink-soft); display: flex; gap: 9px; line-height: 1.4; }
+  .plans .plan li .ck { color: var(--green); flex: none; font-weight: 700; }
+  .plans .plan li.off { color: var(--muted-2); }
+  .plans .plan li.off .ck { color: var(--muted-2); }
+  .plans .plan .grp-lbl { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); margin: 4px 0 -2px; }
 
   /* ---------- Location list (repurposed add-unit) ---------- */
   .loc-row { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); }
@@ -721,6 +764,46 @@
     .lp-mock__body { grid-template-columns: 1fr; }
     .lp-mock__side { display: none; }
   }
+  /* Round 15 · phone floor for the core path (founder-on-phone persona).
+     Not the full responsive pass (see gap register) — just: nothing clipped,
+     nothing overlapped, every CTA reachable at ~375px. */
+  @media (max-width: 560px) {
+    #protobar { flex-wrap: nowrap; gap: 6px; padding: 0 10px; overflow: hidden; }
+    #protobar .pb-tag { display: none; }
+    #protobar .pb-step { font-size: 11px; }
+    .ob__top { flex-wrap: wrap; gap: 10px 14px; }
+    .ob__steps { display: none; }            /* the headline carries context; the stepper collides at this width */
+    .ob__topright { margin-left: auto; }
+    .urlrow { flex-direction: column; align-items: stretch; }
+    .urlrow .btn { width: 100%; }
+    .urlrow .input-prefix { width: 100%; }
+    .urlrow .input-prefix input { width: 100%; min-width: 0; }
+    .field .opt { float: none; display: block; margin: 2px 0 4px; }
+    .ob__h { font-size: 30px; }
+    .plan__body { padding: 16px 14px 8px; }
+    .plan__foot { padding: 12px 14px 14px; }
+    .plan__pre h3, .qq { font-size: 19px; }
+    /* plan header: title keeps its width; the badge drops to a second row */
+    #planBg .convo__head { flex-wrap: wrap; }
+    #planBg .convo__ht { flex: 1; min-width: 0; }
+    #planBg .plan__mode { font-size: 10px; padding: 3px 8px; order: 9; flex-basis: 100%; width: fit-content; margin-top: 2px; }
+    .plan__acts2 { flex-wrap: wrap; gap: 8px 12px; }
+    .cchip { max-width: 100%; white-space: normal; text-align: left; }
+  }
+  /* Round 15 · phone persona pass — kill the nowrap overflows, compact the chrome */
+  @media (max-width: 640px) {
+    .app__main { padding: 20px 16px 70px; }
+    .app__head { flex-wrap: wrap; gap: 10px; }
+    .app__head h1 { font-size: 26px; }
+    .sys-strip { flex-wrap: wrap; }
+    .sys-strip .lab { white-space: normal; }
+    .hub-sec .hs-fdd { white-space: normal; }
+    .predone .pd-row { white-space: normal; }
+    .ai-bar { flex-wrap: wrap; }
+    .agent-acts { flex-wrap: wrap; row-gap: 10px; }
+    .ob__body { padding-left: 16px; padding-right: 16px; }
+    #protobar .pb-tag, #protobar .pb-step { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -970,7 +1053,7 @@
         <div class="ob__card">
           <div class="field">
             <label>Brand website <span class="opt">we'll pull your logo, colors &amp; details</span></label>
-            <div style="display:flex; gap:10px">
+            <div class="urlrow" style="display:flex; gap:10px">
               <div class="input-prefix" style="flex:1"><span>https:// </span><input id="brandUrl" value="sweetlanecookies.com" /></div>
               <button class="btn btn--light" onclick="pullFromUrl()" style="white-space:nowrap">Pull details</button>
             </div>
@@ -1824,14 +1907,14 @@
       <div class="ob__body wide" style="text-align:center">
         <div style="width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-size:28px">✓</div>
         <h1 class="ob__h"><span id="payoffBrand">Sweet Lane Cookies</span> is ready to run.</h1>
-        <p class="ob__sub">We built your whole franchise system from your website and FDD. Here's what's already live in your workspace — nothing left to set up.</p>
+        <p class="ob__sub" id="payoffSub">We built your whole franchise system from your website. Here's what's already live in your workspace.</p>
 
         <div class="payoff-grid">
           <div class="payoff-card">
             <div class="pc-ic">🏪</div>
             <div class="pc-v" id="payoffLocs">689</div>
             <div class="pc-l">Locations built</div>
-            <div class="pc-d"><span id="payoffSold">310</span> sold-not-yet-open units staged too</div>
+            <div class="pc-d" id="payoffSoldRow"><span id="payoffSold">310</span> sold-not-yet-open units staged too</div>
           </div>
           <div class="payoff-card">
             <div class="pc-ic">💸</div>
@@ -1845,11 +1928,11 @@
             <div class="pc-l">First royalty drafted</div>
             <div class="pc-d">Ready to schedule the moment a unit goes live</div>
           </div>
-          <div class="payoff-card hl">
+          <div class="payoff-card hl" onclick="auvPrompt()" style="cursor:pointer" title="Estimate your weekly collection">
             <div class="pc-ic">📈</div>
-            <div class="pc-v" id="payoffColl">Add AUV</div>
+            <div class="pc-v" id="payoffColl">Estimate it →</div>
             <div class="pc-l">Projected weekly collection</div>
-            <div class="pc-d" id="payoffCollSub">System-wide across your open locations</div>
+            <div class="pc-d" id="payoffCollSub">Tap, type your avg unit revenue — 5 seconds</div>
           </div>
         </div>
 
@@ -2005,7 +2088,7 @@
   }
   function reset(){
     state.locs = []; state.moreLocs = 0; state.locOpen = 3; state.locSold = 0;
-    state.fdd = false; state.auv = 0; state.fees = JSON.parse(JSON.stringify(FEE_DEFS));
+    state.fdd = false; state.auv = 0; state.urlPulled = false; state.fees = JSON.parse(JSON.stringify(FEE_DEFS));
     state.goal = 'royalties';
     state.journeys = freshJourneys(); state.netLists = { ops:[], vns:[], tms:[] }; state.insightDismissed = false; state.account = false; state.billing = false;
     state.introSeen = {}; hideIntro(); closePlan(); closeShareCard(); closeEmailModal(); dismissDay2(); delegSnap = {};
@@ -2032,7 +2115,7 @@
   var state = {
     brand: 'Sweet Lane Cookies', handle: 'sweet-lane-cookies',
     locOpen: 3, locSold: 0, locs: [], moreLocs: 0,
-    fdd: false, auv: 0, goal: 'royalties',
+    fdd: false, auv: 0, urlPulled: false, goal: 'royalties',
     fees: JSON.parse(JSON.stringify(FEE_DEFS)),
     // Round 7 — journey progress that drives the command center
     journeys: { royalties:false, agreements:0, reports:false, prestaged:false,
@@ -2063,20 +2146,104 @@
     var host = (document.getElementById('brandUrl').value||'sweetlanecookies.com').replace(/^https?:\/\//,'').replace(/\/.*$/,'');
     set('urlHost', host);
     var el = document.getElementById('urlPulled'); if (el) el.style.display = 'block';
+    state.urlPulled = true;
     // Mirror moment: the workspace repaints with the customer's brand kit.
     document.documentElement.style.setProperty('--brand', '#b23a64');
     document.documentElement.style.setProperty('--brand-soft', '#f9e9ef');
     document.body.classList.add('branded');
   }
   function setFee(key, patch){ state.fees.forEach(function(f){ if (f.key===key) Object.assign(f, patch); }); }
-  function uploadFdd(){
-    state.fdd = true; state.auv = 1838909; state.locSold = 310;
-    state.locOpen = 689; // extraction fills the form — the FDD found 689 open
-    setFee('Royalty', {rate:8}); setFee('Marketing', {rate:2}); setFee('Technology', {rate:650, cadence:'Weekly'});
+  // Round 16 · Glean port: extraction fills state, but the brand-screen upload
+  // now routes through a human-in-the-loop REVIEW (fddReview) first. In-plan
+  // off-ramps and demo seeding still apply instantly (the plan summary is the
+  // review surface there — with page provenance).
+  function applyFddData(opts){
+    opts = opts || {};
+    state.fdd = true; state.locSold = 310;
+    state.locOpen = 689;
+    if (!opts.partial) state.auv = 1838909;
+    else state.auv = opts.auv || 0; // scan path: skipped Item 19 = estimates honestly off
+    // state.auv is two-way bound to #auvInput via syncAll — keep both sides
+    var ae = document.getElementById('auvInput');
+    if (ae) ae.value = state.auv ? state.auv.toLocaleString('en-US') : '';
+    setFee('Royalty', {rate:8});
+    setFee('Marketing', {rate: opts.mktRate || 2});
+    setFee('Technology', {rate:650, cadence:'Weekly'});
     var p = document.getElementById('fddPulled'); if (p) p.style.display = 'block';
-    var b = document.getElementById('fddBtn'); if (b){ b.textContent = 'FDD imported ✓'; b.disabled = true; }
+    var b = document.getElementById('fddBtn'); if (b){ b.textContent = opts.partial ? 'FDD imported ✓ · partial (scan)' : 'FDD imported ✓ · reviewed'; b.disabled = true; }
     var lo = document.getElementById('locOpen'); if (lo) lo.value = 689;
   }
+  var fddMkt = 2; // low-confidence field choice (Item 6 ambiguity demo)
+  function fddEl(){
+    var m = document.getElementById('fddReviewModal');
+    if (!m){
+      m = document.createElement('div'); m.id = 'fddReviewModal'; m.className = 'modal-bg';
+      m.onclick = function(e){ if (e.target === m) m.classList.remove('show'); };
+      document.body.appendChild(m); // body-level on purpose — see gap-register row 13
+    }
+    return m;
+  }
+  function uploadFdd(){ fddReview(); }
+  function fddReview(){
+    fddMkt = 2;
+    var m = fddEl();
+    m.innerHTML = '<div class="modal" style="max-width:520px; text-align:left">'
+      + '<button class="x" onclick="document.getElementById(\'fddReviewModal\').classList.remove(\'show\')">✕</button>'
+      + '<div style="font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted-2)">Sweet-Lane-Cookies-FDD-2025.pdf · 287 pages · read in 9s</div>'
+      + '<h2 style="margin:10px 0 2px">Here’s what I read. You sign off.</h2>'
+      + '<p style="font-size:13px; color:var(--muted); margin-bottom:8px">Every number carries its source page — tap any row later to change it.</p>'
+      + '<div class="xrow"><span class="xi">✓</span><div class="xb"><div class="xt">Royalty — 8% of gross sales, weekly<span class="provchip">Item 6 · p. 23</span></div></div></div>'
+      + '<div class="xrow warn" id="xMkt"><span class="xi">?</span><div class="xb"><div class="xt">Marketing fund<span class="provchip">Item 6 · p. 24</span></div>'
+      +   '<div class="xd">p. 24 lists <b>2%</b> — but p. 26 mentions <b>2.5% for units opened after 2024</b>. Which applies system-wide?</div>'
+      +   '<div class="xpick"><button class="sel" onclick="fddPickMkt(this, 2)">2% — most units</button><button onclick="fddPickMkt(this, 2.5)">2.5% — newer schedule</button></div></div></div>'
+      + '<div class="xrow"><span class="xi">✓</span><div class="xb"><div class="xt">Technology fee — $650, weekly<span class="provchip">Item 6 · p. 25</span></div></div></div>'
+      + '<div class="xrow"><span class="xi">✓</span><div class="xb"><div class="xt">AUV $1,838,909<span class="provchip">Item 19 · p. 61</span></div></div></div>'
+      + '<div class="xrow"><span class="xi">✓</span><div class="xb"><div class="xt">689 open · 310 sold-not-yet-open<span class="provchip">Item 20 · p. 102</span></div></div></div>'
+      + '<div style="display:flex; flex-direction:column; gap:10px; margin-top:18px">'
+      +   '<button class="btn btn--dark btn--lg" onclick="fddApply()">Looks right — apply to my workspace →</button>'
+      +   '<span class="muted-link" style="text-align:center" onclick="fddScanDemo()">Demo: what if my FDD is a bad scan? →</span>'
+      + '</div></div>';
+    m.classList.add('show');
+  }
+  function fddPickMkt(btn, rate){
+    fddMkt = rate;
+    var row = document.getElementById('xMkt');
+    row.querySelectorAll('.xpick button').forEach(function(b){ b.classList.remove('sel'); });
+    btn.classList.add('sel');
+    row.classList.remove('warn');
+    row.querySelector('.xi').textContent = '✓';
+  }
+  function fddApply(){
+    applyFddData({ mktRate: fddMkt });
+    document.getElementById('fddReviewModal').classList.remove('show');
+    if (typeof syncAll === 'function') syncAll();
+  }
+  function fddScanDemo(){
+    var m = fddEl();
+    m.innerHTML = '<div class="modal" style="max-width:520px; text-align:left">'
+      + '<button class="x" onclick="document.getElementById(\'fddReviewModal\').classList.remove(\'show\')">✕</button>'
+      + '<div style="font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted-2)">Sweet-Lane-FDD-scanned.pdf · 287 pages · 3 of 4 sections read</div>'
+      + '<h2 style="margin:10px 0 2px">I read most of it. One gap.</h2>'
+      + '<p style="font-size:13px; color:var(--muted); margin-bottom:8px">No wall, no do-over — what I found applies now; the gap becomes one question.</p>'
+      + '<div class="xrow"><span class="xi">✓</span><div class="xb"><div class="xt">Fee schedule — royalty 8% · marketing 2% · tech $650<span class="provchip">Item 6 · pp. 23–25</span></div></div></div>'
+      + '<div class="xrow"><span class="xi">✓</span><div class="xb"><div class="xt">689 open · 310 sold<span class="provchip">Item 20 · p. 102</span></div></div></div>'
+      + '<div class="xrow warn"><span class="xi">!</span><div class="xb"><div class="xt">Item 19 (AUV) — pages 58–64 are an unreadable scan</div>'
+      +   '<div class="xd">So instead: what does an average unit sell per year? Skip it and your money estimates simply stay off until you add it.</div>'
+      +   '<div class="xpick" style="margin-top:9px"><input class="input" id="fddAuvIn" inputmode="numeric" placeholder="$ e.g. 1,800,000" style="max-width:200px; padding:8px 11px; font-size:13px"/></div></div></div>'
+      + '<div style="display:flex; flex-direction:column; gap:10px; margin-top:18px">'
+      +   '<button class="btn btn--dark btn--lg" onclick="fddApplyPartial()">Apply what was found →</button>'
+      +   '<span class="muted-link" style="text-align:center" onclick="fddReview()">← Back to the clean-parse demo</span>'
+      + '</div></div>';
+    m.classList.add('show');
+  }
+  function fddApplyPartial(){
+    var v = parseInt((document.getElementById('fddAuvIn').value || '').replace(/[^0-9]/g, ''), 10);
+    applyFddData({ partial: true, auv: v || 0 });
+    document.getElementById('fddReviewModal').classList.remove('show');
+    if (typeof syncAll === 'function') syncAll();
+  }
+  window.fddReview = fddReview; window.fddApply = fddApply; window.fddScanDemo = fddScanDemo;
+  window.fddApplyPartial = fddApplyPartial; window.fddPickMkt = fddPickMkt;
   // ----- locations -----
   function generateLocs(n, cap){
     var cities = ['SLC, UT','Provo, UT','Boise, ID','Denver, CO','Reno, NV','Mesa, AZ','Ogden, UT','Tempe, AZ','Meridian, ID','Lehi, UT','Nampa, ID','Spokane, WA'];
@@ -2094,6 +2261,30 @@
     var d = new Date(); d.setDate(d.getDate()+30);
     return d.toLocaleDateString('en-US',{month:'long', day:'numeric'});
   }
+
+  // Round 15 · Airbnb port: the earnings-calculator moment. The "projected
+  // collection" card IS the input — tap, type avg unit revenue, every money
+  // number on the page recalculates. No dead-end "Add AUV" instruction.
+  function auvPrompt(){
+    var v = document.getElementById('payoffColl');
+    if (!v || document.getElementById('auvQuick')) return;
+    var pre = state.auv ? fmt(state.auv) : '';
+    v.innerHTML = '<input id="auvQuick" class="input" value="'+pre+'" placeholder="e.g. 850,000" inputmode="numeric" style="font-size:15px; font-family:var(--font); width:100%; max-width:190px" onclick="event.stopPropagation()" onkeydown="if(event.key===\'Enter\')auvApply(event)" />';
+    var sub = document.getElementById('payoffCollSub');
+    if (sub) sub.innerHTML = 'Average revenue per unit, per year · <span class="link" onclick="auvApply(event)">Calculate →</span>';
+    setTimeout(function(){ var i = document.getElementById('auvQuick'); if (i){ i.focus(); try{ i.select(); }catch(e){} } }, 40);
+  }
+  function auvApply(ev){
+    if (ev) ev.stopPropagation();
+    var i = document.getElementById('auvQuick'); if (!i) return;
+    var v = parseFloat(i.value.replace(/[^0-9.]/g,'')) || 0;
+    if (!v){ i.focus(); return; }
+    state.auv = v;
+    var av = document.getElementById('auvInput'); if (av) av.value = fmt(v);
+    i.remove(); // clear the editor so syncAll repaints the card
+    syncAll();
+  }
+  window.auvPrompt = auvPrompt; window.auvApply = auvApply;
 
   // Round 13/14: the payoff renders the actual first ARTIFACT — matched to the
   // goal the user just declared. Royalties → their invoice; agreements → their
@@ -2130,7 +2321,7 @@
       }).join('');
       var n = state.locOpen || 0;
       var sys = state.auv ? '<div style="margin-top:8px; font-size:11px; color:var(--muted-2); text-align:right">× '+fmt(n)+' locations ≈ <b>$'+fmt(total*n)+'/week</b> system-wide</div>' : '';
-      inner = head('Invoice #001 · SLC, UT #1 — drafted, held for your review')
+      inner = head('Invoice #001 · ' + (((state.locs[0]||{}).name) || 'your first location') + ' — drafted, held for your review')
         + lines
         + '<div class="inv-total"><span>Weekly total · per location</span><span>$'+fmt(total)+(state.auv ? '' : ' <i style="font-style:normal; color:var(--muted-2); font-weight:400">+ % fees once AUV is set</i>')+'</span></div>'
         + sys + foot;
@@ -2159,6 +2350,16 @@
     var openN = state.locOpen || 0;
     set('payoffLocs', fmt(openN));
     set('payoffSold', fmt(state.locSold || 0));
+    // Round 15 · state truth: only credit the FDD when one was uploaded, and
+    // don't render a "0 staged" line — zero isn't a payoff.
+    var pSub = document.getElementById('payoffSub');
+    if (pSub) pSub.innerHTML = state.fdd
+      ? 'We built your whole franchise system from your website and FDD. Here\u2019s what\u2019s already live in your workspace \u2014 nothing left to set up.'
+      : (state.urlPulled
+        ? 'We built your whole franchise system from your website and what you told us. Here\u2019s what\u2019s live \u2014 and if you ever upload your FDD, it fills in fees and AUV too.'
+        : 'We built your whole franchise system from what you told us \u2014 industry-smart defaults included. Here\u2019s what\u2019s live; you\u2019ll confirm the details in setup.');
+    var pRow = document.getElementById('payoffSoldRow');
+    if (pRow) pRow.style.display = (state.locSold > 0) ? '' : 'none';
     var onFees = state.fees.filter(function(f){ return f.on; });
     renderPayoffArtifact();
     // hub FDD provenance pill
@@ -2166,11 +2367,14 @@
       ? '📄 Pre-filled from your FDD — fees, ' + fmt(openN + (state.locSold||0)) + ' units & your first invoice'
       : '📄 Add your FDD anytime — Panda prefills these setups for you');
     set('payoffFees', onFees.length + ' fee' + (onFees.length===1?'':'s'));
-    set('payoffFeeList', onFees.map(function(f){ return f.label.split(' ')[0] + ' ' + (f.type==='pct'? f.rate+'%' : '$'+fmt(f.rate)); }).join(' · '));
+    set('payoffFeeList', onFees.map(function(f){ return f.label.split(' ')[0] + ' ' + (f.type==='pct'? f.rate+'%' : '$'+fmt(f.rate)); }).join(' · ') + (state.fdd ? '' : ' — typical for brands your size; confirm in setup'));
     var payAnn = 0; onFees.forEach(function(f){ payAnn += annualPerLoc(f); }); payAnn *= openN;
-    // Canonical money frame: weekly system-wide leads; annual is the secondary
-    set('payoffColl', state.auv ? '$'+fmt(payAnn/52) : 'Add AUV');
-    set('payoffCollSub', state.auv ? '≈ $'+fmt(payAnn)+' annually · system-wide' : 'System-wide across your open locations');
+    // Canonical money frame: weekly system-wide leads; annual is the secondary.
+    // (Skip while the inline AUV editor is open — don't wipe mid-typing.)
+    if (!document.getElementById('auvQuick')){
+      set('payoffColl', state.auv ? '$'+fmt(payAnn/52) : 'Estimate it →');
+      set('payoffCollSub', state.auv ? '≈ $'+fmt(payAnn)+' annually · system-wide' : 'Tap, type your avg unit revenue — 5 seconds');
+    }
     set('opStaged', 3);
     renderLocs(); renderFeeUi(); recalcCollection();
     if (cur===9) renderJourneys();
@@ -2355,13 +2559,55 @@
     renderJourneys();
   }
   function dismissInsight(){ state.insightDismissed = true; var ins=document.getElementById('agentInsight'); if(ins) ins.classList.add('gone'); }
+  // Round 18 · Gumloop port: the ask bar COMPILES plain language into a
+  // routed, pre-answered plan. Entities found → open at the summary with
+  // "compiled from your ask" provenance; vague ask → routed journey at Q1.
+  function compileAsk(t){
+    var lo = t.toLowerCase();
+    var key =
+      /agreement|contract|sign|propos|\bloi\b|\bnda\b/.test(lo) ? 'agreements' :
+      /report|update|announce|compliance|audit/.test(lo) ? 'reports' :
+      /invit|operator|franchisee onboard|vendor|teammate|network/.test(lo) ? 'network' :
+      /royalt|fee|collect|invoice|bill/.test(lo) ? 'royalties' :
+      (PLANS[state.goal] ? state.goal : 'royalties');
+    var a = {}, found = 0;
+    if (key === 'royalties'){
+      var pct = lo.match(/(\d+(?:\.\d+)?)\s*%/);
+      var flat = lo.match(/\$\s*([\d,]+)/);
+      if (pct){ a.rtype = 'pct'; a.rate = pct[1] + '%'; found++; }
+      else if (flat && /flat|per unit/.test(lo)){ a.rtype = 'flat'; a.rate = '$' + flat[1]; found++; }
+      if (/week/.test(lo)){ a.cadence = 'Weekly'; found++; }
+      else if (/month/.test(lo)){ a.cadence = 'Monthly'; found++; }
+    } else if (key === 'reports'){
+      if (/update|announce|launch|milestone/.test(lo)){ a.rtype = 'update'; found++; }
+      else if (/compliance|audit|sop|safety/.test(lo)){ a.rtype = 'ops'; found++; }
+      else if (/performance|perf|numbers|sales/.test(lo)){ a.rtype = 'perf'; found++; }
+      if (/month/.test(lo)){ found++; }
+    } else if (key === 'agreements' || key === 'network'){
+      var who = t.match(/(?:to|for|with)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/);
+      var em = t.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+      if (who || em){
+        var contact = (who ? who[1] : '') + (em ? (who ? ' · ' : '') + em[0] : '');
+        a[key === 'agreements' ? 'recipient' : 'op'] = contact; found++;
+      }
+    }
+    return { key: key, answers: a, found: found };
+  }
   function runPrompt(){
-    // #12: the command bar honors its input — the opened plan carries the ask
     var ip = document.getElementById('aiPrompt');
     var t = ip ? ip.value.trim() : '';
-    openPlan(PLANS[state.goal] ? state.goal : 'reports');
-    if (t) set('planSub', '“' + (t.length > 52 ? t.slice(0, 52) + '…' : t) + '”');
+    if (!t){ openPlan(PLANS[state.goal] ? state.goal : 'royalties'); return; }
+    var c = compileAsk(t);
+    if (c.found > 0 && !state.journeys[c.key]){
+      openPlanAt(c.key, c.answers);
+      plan.fromAsk = true; plan.askText = t;
+      renderSummary();
+    } else {
+      openPlan(c.key);
+    }
+    set('planSub', '“' + (t.length > 52 ? t.slice(0, 52) + '…' : t) + '”');
   }
+  window.compileAsk = compileAsk;
   window.prestage=prestage; window.dismissInsight=dismissInsight; window.runPrompt=runPrompt;
 
   // ----- Network journey (franchisees + vendors + collaborators) -----
@@ -2661,15 +2907,26 @@
       delegate:{ role:'finance lead', email:'finance@sweetlanecookies.com' },
       offramp:{
         label:function(){ return state.fdd ? '📄 Use my FDD — answer these for me →' : '📄 Have your FDD? Upload it — I’ll answer these for you →'; },
-        answers:function(){ return { rtype:'pct', rate:'8%', cadence:'Weekly', bundle:'yes', extra:[] }; }
+        answers:function(){ return { rtype:'pct', rate:'8%', cadence:'Weekly', bundle:'yes', extra:[] }; },
+        prov:['Item 6 · p. 23','Item 6 · p. 23','Item 6 · p. 25','Item 6 · p. 24']
       },
       questions:[
         { key:'rtype', q:'How do you charge your core royalty?',
           ctx:'Most franchise systems take a percentage of each unit’s sales.',
           chips:[ {label:'A % of each unit’s sales', value:'pct'}, {label:'A flat fee per unit', value:'flat'} ], pick:'pct' },
         { key:'rate', type:'text',
+          validate:function(v, a){
+            var n = parseFloat(String(v).replace(/[^0-9.]/g, ''));
+            if (isNaN(n)) return { err: 'I just need the number — like <b>6</b> or <b>6.5</b>. I’ll handle the formatting.' };
+            if (n <= 0) return { err: 'A zero royalty would collect nothing — type the rate from your franchise agreement.' };
+            if (a.rtype !== 'flat' && n > 25) return { warn: '<b>'+n+'%</b> would take more than a quarter of every unit’s revenue — the wider network runs <b>2–12%</b>, and brands your size cluster at <b>6–8%</b>. Unusual structures exist, so it’s your call.', keep: 'Keep '+n+'%' };
+            if (a.rtype === 'flat' && n > 10000) return { warn: '<b>$'+n.toLocaleString('en-US')+'</b> per unit per period is far above typical flat fees ($200–$2,500). Double-check the period — weekly vs monthly is the usual culprit.', keep: 'Keep it' };
+            return null;
+          },
           q:function(a){ return a.rtype==='flat' ? 'What’s the flat amount per unit, per period?' : 'What’s your royalty rate?'; },
-          ctx:'Type it exactly how it reads in your franchise agreement.',
+          ctx:function(a){ return state.fdd
+            ? 'Type it exactly how it reads in your franchise agreement.'
+            : 'Brands your size typically run 6–8% (anonymized across the CoverPanda network). Type yours — you can change it anytime.'; },
           placeholder:'e.g. 8%', dflt:function(a){ return a.rtype==='flat' ? '$500' : '8%'; } },
         { key:'cadence', q:'How often should I collect it?',
           ctx:'Weekly keeps cash flow steady and matches how units report sales.',
@@ -2682,7 +2939,12 @@
           chips:[ {label:'Consultation · $250/mo', value:'Consultation'}, {label:'Training · $500', value:'Training'}, {label:'Transfer fee · $5,000', value:'Transfer'} ] }
       ],
       summary:function(a){
-        var rate = a.rtype==='flat' ? (a.rate||'$500')+' flat' : (a.rate||'8%')+' of sales';
+        // Normalize the typed rate — "6" reads as "6%", "500" as "$500". A raw
+        // echo ("6 of sales royalty") is a trust wound at the money moment.
+        var rn = parseFloat(String(a.rate||'').replace(/[^0-9.]/g,''));
+        var rate = a.rtype==='flat'
+          ? (rn ? '$'+fmt(rn) : '$500')+' flat'
+          : (rn ? rn+'%' : '8%')+' of sales';
         var rows = [ '<b>'+esc(rate)+' royalty</b>, collected <b>'+(a.cadence||'Weekly').toLowerCase()+'</b> from every connected unit' ];
         if (a.bundle==='yes') rows.push('<b>Marketing + technology fees</b> bundled on the same run');
         if (a.extra && a.extra.length) rows.push('<b>'+a.extra.join(' + ')+'</b> fee'+(a.extra.length>1?'s':'')+' added to your catalog');
@@ -2729,7 +2991,7 @@
           q:'Preview it — and drop the signature field.',
           ctx:'This is the document your franchisee receives. Tap the page where they should sign; you can fine-tune it later in the editor.',
           docTitle:function(a){ return a.source==='own' ? 'Your uploaded document' : (a.source==='fdd' ? 'Franchise Agreement — drafted from your FDD' : (a.tpl||'Franchise Agreement')+' — preview'); } },
-        { key:'recipient', type:'text',
+        { key:'recipient', type:'text', validate:function(v){ return validContact(v); },
           q:'Who’s it going to? Add your first contact.',
           ctx:'No contacts yet — you just signed up. Give me a name and email and I’ll create the contact as we send.',
           placeholder:'Name · email — e.g. Jordan Smith · jordan@email.com', sample:'Jordan Smith · jordan@email.com' },
@@ -2830,7 +3092,7 @@
       eta:'⏱ Runs in ~10 seconds — invites send from your brand.',
       delegate:{ role:'head of development', email:'growth@sweetlanecookies.com' },
       questions:[
-        { key:'op', type:'text',
+        { key:'op', type:'text', validate:function(v){ return validContact(v); },
           q:'Who runs your first location? Add your first operator.',
           ctx:'They get their own portal — where they sign agreements and pay royalties.',
           placeholder:'Name · email — e.g. Maria Lopez · maria@email.com', sample:'Maria Lopez · maria@email.com' },
@@ -2866,7 +3128,7 @@
         }
         renderNet();
       },
-      done:'🌐 Invites are out — each one carries your brand into a new operator’s hands.'
+      done:function(){ return '🌐 Invites are out — each one carries your brand into a new operator’s hands. <span class="muted-link" onclick="planFranchiseeView()">Preview what your operator sees →</span>'; }
     }
   };
 
@@ -2959,7 +3221,7 @@
     if (q.type === 'text'){
       var dflt = q.dflt ? (typeof q.dflt==='function' ? q.dflt(plan.answers) : q.dflt) : '';
       var prev = plan.answers[q.key] !== undefined ? plan.answers[q.key] : dflt;
-      foot = '<div class="ccompose"><input id="planQIn" class="ccompose__in" value="'+esc(prev||'')+'" placeholder="'+esc(q.placeholder||'Type your answer…')+'" onkeydown="if(event.key===\'Enter\')planText()"><button class="ccompose__send" onclick="planText()" aria-label="Send">→</button></div>';
+      foot = '<div id="planQErrHost"></div><div class="ccompose"><input id="planQIn" class="ccompose__in" value="'+esc(prev||'')+'" placeholder="'+esc(q.placeholder||'Type your answer…')+'" onkeydown="if(event.key===\'Enter\')planText()"><button class="ccompose__send" onclick="planText()" aria-label="Send">→</button></div>';
     } else if (q.type === 'multi'){
       var mChips = resolveQ(q,'chips') || [];
       var mArr = plan.answers[q.key] || [];
@@ -2999,14 +3261,46 @@
     plan.qi++;
     renderQ();
   }
-  function planText(){
+  // Round 17 · validation: a question may define validate(v, answers) →
+  //   null            → fine, proceed
+  //   {fix:v2}        → silently normalize and proceed
+  //   {err:msg}       → inline re-ask (no advance) — for impossible values
+  //   {warn:msg,keep:label} → inline challenge; "keep anyway" proceeds —
+  //                      for absurd-but-possible values (confirm, never block)
+  function planText(force){
     var qs = visibleQs(), q = qs[plan.qi]; if (!q) return;
     var inp = planEl('planQIn');
     var v = inp ? inp.value.trim() : '';
     if (!v) v = q.sample || (q.dflt ? (typeof q.dflt==='function' ? q.dflt(plan.answers) : q.dflt) : '');
+    if (force && plan._keepFix !== undefined){ v = plan._keepFix; plan._keepFix = undefined; }
+    if (q.validate && !force){
+      var r = q.validate(v, plan.answers);
+      if (r && r.fix !== undefined){ v = r.fix; }
+      else if (r && (r.err || r.warn)){
+        plan._keepFix = r.keepFix; // value applied if the user keeps anyway
+        var host = planEl('planQErrHost');
+        if (host){
+          host.innerHTML = '<div class="qerr'+(r.err?' hard':'')+'"><span class="qe-ic">'+(r.err?'✋':'🤔')+'</span><div>'+(r.err||r.warn)
+            + '<div class="qe-acts">'
+            + (r.err ? '<span class="mlk" onclick="planEl(\'planQIn\').focus()">Fix it →</span>'
+                     : '<span class="mlk" onclick="planEl(\'planQIn\').focus()">Let me fix that</span><span class="mlk" onclick="planText(true)">'+(r.keep||'Keep it anyway')+' →</span>')
+            + '</div></div></div>';
+        }
+        if (inp){ inp.focus(); try{ inp.select(); }catch(e){} }
+        return;
+      }
+    }
     plan.answers[q.key] = v;
     plan.qi++;
     renderQ();
+  }
+  // shared contact validator: name [· email] — bad email = bounced invite
+  function validContact(v){
+    if (!v || v.indexOf('@') === -1) return null; // no email = valid "add later" state
+    var email = (v.split(/[·,]/)[1] || '').trim() || v.trim();
+    if (/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(email)) return null;
+    return { warn: 'That email reads as <b>'+email.replace(/</g,'&lt;')+'</b> — the portal invite would bounce. Add the full address, or save the name now and the email later.',
+             keep: 'Save name only', keepFix: (v.split(/[·,]/)[0] || '').trim() };
   }
   function planBack(){ if (plan.qi > 0){ plan.qi--; renderQ(); } }
   function planAdjust(){ plan.qi = 0; renderQ(); }
@@ -3042,7 +3336,7 @@
   }
   function planFddSkip(){
     var def = plan.def; if (!def || !def.offramp) return;
-    if (!state.fdd){ uploadFdd(); syncAll(); }
+    if (!state.fdd){ applyFddData(); syncAll(); }
     var fa = def.offramp.answers();
     Object.keys(fa).forEach(function(k){ plan.answers[k] = fa[k]; });
     plan.fromFdd = true;
@@ -3052,16 +3346,24 @@
   function renderSummary(){
     plan.phase = 'summary';
     var def = plan.def;
-    var rows = def.summary(plan.answers).map(function(r){ return '<div class="csum-row"><span class="ck">✓</span><span>'+r+'</span></div>'; }).join('');
+    var prov = (plan.fromFdd && def.offramp && def.offramp.prov) || null;
+    var rows = def.summary(plan.answers).map(function(r, i){ return '<div class="csum-row"><span class="ck">✓</span><span>'+r+((prov && prov[i]) ? '<span class="provchip">'+prov[i]+'</span>' : '')+'</span></div>'; }).join('');
     var src = plan.fromFdd
       ? '📄 Pulled from <b>Sweet-Lane-Cookies-FDD-2025.pdf</b> — review anything before it runs'
-      : '✍️ Built from your answers — adjust anything before it runs';
+      : (plan.fromAsk
+        ? '✨ Compiled from your ask — every line below came from it or a Panda default. Adjust anything.'
+        : '✍️ Built from your answers — adjust anything before it runs');
     planEl('planBody').innerHTML =
       '<div class="plan__pre"><h3>Here’s the plan.</h3><p>'+def.outcome+'</p><span class="plan__src">'+src+'</span></div>'
       + '<div class="csummary" style="margin-top:6px">'+rows+'</div>';
     planEl('planFoot').innerHTML = '<div class="plan__eta">'+def.eta+'</div>'
       + '<button class="btn btn--dark btn--lg btn--block" onclick="planApprove()">Approve & run plan <span class="arrow">→</span></button>'
-      + '<div class="plan__acts2"><span class="muted-link" onclick="planAdjust()">← Adjust my answers</span><span class="muted-link" onclick="planDelegate()">Send to my '+def.delegate.role+' →</span></div>';
+      + '<div class="plan__acts2"><span class="muted-link" onclick="planAdjust()">← Adjust my answers</span><span class="muted-link" onclick="planDelegate()">Send to my '+def.delegate.role+' →</span></div>'
+      // Round 15 · Airbnb two-sided port: at the exact moment a founder hesitates
+      // over the invite ("what lands in Maria's inbox?"), show the operator side.
+      + (plan.key==='network'
+          ? '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="planFranchiseeView()">Preview the invite '+esc(parseContact(plan.answers.op,'Maria Lopez · maria@email.com').name.split(' ')[0])+' gets →</span></div>'
+          : '');
   }
   function planApprove(){
     if (plan.locked) return;
@@ -3163,7 +3465,8 @@
     planEl('planBody').innerHTML =
       '<div class="plan__pre" style="text-align:center"><div class="check" style="margin:0 auto 16px">✓</div><h3>You’re live.</h3>'
       + '<p>Collection is on. First royalty run: <b>'+dateStr+'</b>'+(state.auv ? ' · est. <b>$'+fmt(wk)+'</b> across <b>'+fmt(n)+' units</b>' : '')+'. Every invoice is held for your review before it sends.</p></div>';
-    planEl('planFoot').innerHTML = '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my setup checklist <span class="arrow">→</span></button>';
+    planEl('planFoot').innerHTML = '<button class="btn btn--dark btn--lg btn--block" onclick="closePlan()">Back to my setup checklist <span class="arrow">→</span></button>'
+      + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="planFranchiseeView()">Preview the payment link your franchisees get →</span></div>';
   }
   window.planBilling = planBilling; window.planGoLive = planGoLive;
 
@@ -3184,7 +3487,7 @@
     reset(); // idempotent base (reset ends at screen 0; we navigate below)
     state.account = true; state.billing = true;
     pullFromUrl(); // day 1 already imported their brand kit — day 2 wears it
-    uploadFdd();
+    applyFddData();
     state.journeys.royalties = true;
     state.journeys.agreements = 1;
     state.insightDismissed = true; // day 2 stays single-voiced: the banner leads
@@ -3218,14 +3521,50 @@
     var def = plan.def; if (!def) return;
     var rows = def.summary(plan.answers).map(function(r){ return '<div class="csum-row"><span class="ck">✓</span><span>'+r+'</span></div>'; }).join('');
     planEl('planBody').innerHTML =
-      '<div class="advbar">📥 <b>Jordan at '+esc(state.brand)+'</b> sent you this plan to review and approve.<br><span><b>CoverPanda for advisors</b> — manage every franchise client in one place. <span class="link">Create your free advisor account →</span></span></div>'
-      + '<div class="plan__pre" style="margin-top:16px"><h3>'+def.outcome+'</h3></div>'
+      '<div class="advbar">📥 <b>Jordan at '+esc(state.brand)+'</b> sent you this plan to review and approve. Nothing runs until you approve — every action is logged with receipts.<br><span><b>CoverPanda for advisors</b> — manage every franchise client in one place. <span class="link">Create your free advisor account →</span></span></div>'
+      + '<div class="plan__pre" style="margin-top:16px"><h3>'+def.outcome+'</h3>'
+      + '<span class="plan__src">'+(plan.fromFdd ? '📄 Terms pulled from Sweet-Lane-Cookies-FDD-2025.pdf — review anything before it runs' : '✍️ Built from '+esc(state.brand)+'’s answers — review anything before it runs')+'</span></div>'
       + '<div class="csummary" style="margin-top:6px">'+rows+'</div>';
     planEl('planFoot').innerHTML = '<div class="plan__eta">'+def.eta+'</div>'
       + '<button class="btn btn--dark btn--lg btn--block" onclick="planApprove()">Approve & run plan <span class="arrow">→</span></button>'
       + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="planDelegate()">← Back to my view</span></div>';
   }
   window.planAdvisorView = planAdvisorView;
+  // Round 15 · the operator loop (Airbnb two-sided port). Loop #1's other
+  // half: the payment-link invite IS royalty setup, so the franchisor can
+  // preview exactly what their operator receives — and the operator-side
+  // hook ("CoverPanda for operators") mirrors the advisor channel.
+  var opViewSnap = null;
+  function planFranchiseeView(){
+    var body = planEl('planBody'), foot = planEl('planFoot');
+    if (!body || !foot) return;
+    opViewSnap = { body: body.innerHTML, foot: foot.innerHTML };
+    // Prefer the in-flight answer (pre-approve summary) over committed state —
+    // at summary time onFinish hasn't run yet, so netLists is still empty.
+    var op = (plan.key==='network' && plan.answers.op && parseContact(plan.answers.op,'Maria Lopez · maria@email.com').name)
+          || (state.netLists.ops[0] && state.netLists.ops[0].name) || 'Maria Lopez';
+    var first = esc(op.split(' ')[0]);
+    body.innerHTML =
+      '<div class="advbar" style="background:var(--green-soft); border-color:#cdeeda">💌 <b>'+esc(state.brand)+'</b> invited you to your operator portal.<br><span>This is what '+first+' opens from the invite email — branded yours, not ours.</span></div>'
+      + '<div class="plan__pre" style="margin-top:16px"><h3>Welcome, '+first+' — your unit’s financial home is ready.</h3></div>'
+      + '<div class="csummary" style="margin-top:6px">'
+      +   '<div class="csum-row"><span class="ck">✓</span><span>Your <b>franchise agreement</b> — review &amp; sign right here, no printer, no PDF wrangling</span></div>'
+      +   '<div class="csum-row"><span class="ck">✓</span><span>Your <b>royalty schedule</b> — visible and predictable; you see every charge before it runs</span></div>'
+      +   '<div class="csum-row"><span class="ck">→</span><span><b>Add your payment method</b> — card or ACH, about 60 seconds, and you’re done</span></div>'
+      + '</div>'
+      + '<div class="advbar" style="margin-top:16px"><span><b>CoverPanda for operators</b> — your unit’s books, payments &amp; payroll in one place. Free with your franchise. <span class="link">Explore your portal →</span></span></div>';
+    foot.innerHTML =
+      '<button class="btn btn--dark btn--lg btn--block" onclick="planPayDemo(this)">Add payment method — ~60 seconds</button>'
+      + '<div class="plan__acts2" style="justify-content:center"><span class="muted-link" onclick="planFranchiseeBack()">← Back to my view</span></div>';
+  }
+  function planFranchiseeBack(){
+    if (opViewSnap){ planEl('planBody').innerHTML = opViewSnap.body; planEl('planFoot').innerHTML = opViewSnap.foot; opViewSnap = null; }
+    else closePlan();
+  }
+  function planPayDemo(btn){
+    btn.outerHTML = '<div class="plan__donecard" style="text-align:center">✓ <b>Payment method added</b> — royalties collect automatically from here. The invite <b>is</b> the setup.</div>';
+  }
+  window.planFranchiseeView = planFranchiseeView; window.planFranchiseeBack = planFranchiseeBack; window.planPayDemo = planPayDemo;
   window.openPlan=openPlan; window.closePlan=closePlan; window.planAnswer=planAnswer; window.planText=planText;
   window.planBack=planBack; window.planAdjust=planAdjust; window.planFddSkip=planFddSkip;
   window.planApprove=planApprove; window.planDelegate=planDelegate;
@@ -3315,7 +3654,7 @@
       + '<p style="text-align:center">I emailed <b>'+d.email+'</b> a secure link to just this section. I’ll walk them through it and ping you the moment it’s done — nothing else is blocked while you wait.</p>'
       + '<button class="btn btn--dark btn--lg btn--block" style="margin-top:20px" onclick="introLater()">Back to my checklist</button>';
   }
-  function introFdd(key){ uploadFdd(); syncAll(); showIntro(key); }
+  function introFdd(key){ applyFddData(); syncAll(); showIntro(key); }
   window.showIntro=showIntro; window.introStart=introStart; window.introLater=introLater; window.introDelegate=introDelegate; window.introFdd=introFdd;
 
   function openConvo(key, skipIntro){
