@@ -569,6 +569,14 @@
   .opener-card .oc-d { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
   .opener-card .oc-check { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; place-items: center; font-size: 12px; display: none; }
   .opener-card.sel .oc-check { display: grid; }
+  /* Round 20 · tier coherence: consolidated financials is a locked Full Platform teaser in Lite */
+  .opener-card.locked { background: var(--panel, #f6f4f0); border-style: dashed; cursor: pointer; }
+  .opener-card.locked .oc-t, .opener-card.locked .oc-ic { opacity: .72; }
+  .opener-card.locked:hover { border-color: var(--blue, #0090ff); }
+  .opener-card .lock-badge { position: absolute; top: 12px; right: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: var(--blue, #0090ff); background: var(--blue-soft, #e7f1fe); border-radius: 999px; padding: 4px 9px; }
+  #liteToast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(90px); z-index: 1400; background: var(--ink); color: #fff; border-radius: 12px; padding: 13px 18px; font-size: 13.5px; line-height: 1.5; max-width: 460px; box-shadow: 0 18px 50px -12px rgba(0,0,0,.4); transition: transform .35s cubic-bezier(.19,1,.22,1); }
+  #liteToast.show { transform: translateX(-50%) translateY(0); }
+  #liteToast b { color: #ffd9c7; }
 
   /* ---------- Round 6: build-in-progress narration (relay.app-inspired) ---------- */
   .build-orb { width: 84px; height: 84px; margin: 8px auto 22px; position: relative; display: grid; place-items: center; }
@@ -1845,8 +1853,8 @@
           </div>
           <div class="opener-card" onclick="pickGoal(this,'reports')">
             <div class="oc-ic">📊</div>
-            <div class="oc-t">Insight docs &amp; reports</div>
-            <div class="oc-d">Turn your live numbers into recurring franchisee updates, reports &amp; dashboards — auto-drafted.</div>
+            <div class="oc-t">Franchisee updates &amp; reports</div>
+            <div class="oc-d">Turn your royalty &amp; payment data into recurring franchisee updates, announcements &amp; reports — auto-drafted each period.</div>
             <span class="oc-check">✓</span>
           </div>
           <div class="opener-card" onclick="pickGoal(this,'overview')">
@@ -1854,6 +1862,12 @@
             <div class="oc-t">See the whole system</div>
             <div class="oc-d">Stand up locations, fees, and a live dashboard across the whole brand.</div>
             <span class="oc-check">✓</span>
+          </div>
+          <div class="opener-card locked" onclick="teaseUpgrade()">
+            <span class="lock-badge">🔒 Full Platform · +$150/mo</span>
+            <div class="oc-ic">📊</div>
+            <div class="oc-t">Consolidated financials &amp; reports</div>
+            <div class="oc-d">Connect QuickBooks → roll up a network P&amp;L → auto-draft the CFO report you send to corporate. Unlocks with Full Platform.</div>
           </div>
         </div>
 
@@ -2432,7 +2446,7 @@
   var JOURNEYS = {
     royalties: { icon:'💳', title:'Automate fees &amp; royalties', go:12 },
     agreements:{ icon:'📄', title:'Agreements &amp; onboarding', go:13 },
-    reports:   { icon:'📊', title:'Insight docs &amp; reports', go:14 },
+    reports:   { icon:'📊', title:'Franchisee updates &amp; reports', go:14 },
     network:   { icon:'🌐', title:'Build your network', go:19 }
   };
   // personalization choice → which journey leads, the lede line, and Panda's first move
@@ -2442,14 +2456,14 @@
     agreements:{ order:['agreements','network','reports','royalties'],
       lede:'You chose agreements &amp; onboarding first. Panda drafted a franchise agreement from your FDD — set up your templates, send for signature, and onboard the moment they sign.' },
     reports:   { order:['reports','royalties','agreements','network'],
-      lede:'You chose insight docs &amp; reports first. Your first update is drafted from your live numbers — set a cadence and Panda auto-drafts it every period.' },
+      lede:'You chose franchisee updates &amp; reports first. Your first update is drafted from your royalty &amp; payment data — set a cadence and Panda auto-drafts it every period.' },
     overview:  { order:['royalties','agreements','reports','network'],
       lede:'Here’s your whole system, pre-built from your FDD. Two setups are already done; four quick ones remain — Panda drafted a plan for each; you review and approve.' }
   };
   var JC_DESC = {
     royalties:'Set up your fee templates &amp; product catalog, then auto-collect royalty, marketing &amp; tech fees from every unit.',
     agreements:'Set up agreement templates &amp; e-sign, send a proposal or binding agreement, and onboard each franchisee the moment they sign.',
-    reports:'Turn your live numbers into recurring franchisee updates, reports &amp; dashboards — auto-drafted each period.',
+    reports:'Turn your royalty &amp; payment data into recurring franchisee updates, reports &amp; announcements — auto-drafted each period.',
     network:'Invite franchisees to their portals, add your approved vendors, and bring your team in.'
   };
   function nUnits(){ return (state.locs.length + (state.moreLocs||0)) || state.locOpen || 0; }
@@ -2471,7 +2485,7 @@
     }
     if (key==='reports') return j.reports
       ? { cls:'live', txt:'Update published to '+n+' franchisees', done:true, cta:'Write another' }
-      : { cls:'ready', txt:'First update drafted from your live numbers', done:false, cta:'Review Panda’s plan' };
+      : { cls:'ready', txt:'First update drafted from your royalty & payment data', done:false, cta:'Review Panda’s plan' };
     if (key==='network'){
       var net=j.net, total=net.operators+net.vendors+net.team;
       return total>0
@@ -2528,7 +2542,7 @@
     var firstPrompt = {
       royalties:'Schedule this week’s royalty run for every connected unit',
       agreements:'Draft a franchise agreement for my newest franchisee',
-      reports:'Draft this month’s franchisee update from my live numbers',
+      reports:'Draft this month’s franchisee update from my royalty & payment data',
       overview:'Draft this month’s royalty update for all my franchisees'
     }[state.goal];
     var ip = document.getElementById('aiPrompt'); if (ip && firstPrompt) ip.value = firstPrompt;
@@ -2655,6 +2669,15 @@
     state.goal = key;
   }
   window.pickGoal = pickGoal;
+  // Round 20 · the Lite→upgrade seam: consolidated financials teases Full Platform (Path B), never opens a Lite journey.
+  function teaseUpgrade(){
+    var t = document.getElementById('liteToast');
+    if (!t){ t = document.createElement('div'); t.id='liteToast'; document.body.appendChild(t); }
+    t.innerHTML = '📊 <b>Consolidated financials</b> is part of <b>Full Platform</b> — QuickBooks roll-ups, network P&L &amp; CFO reports for <b>+$150/mo</b>. You’ll unlock it in your upgraded workspace; finish your Starter setup first.';
+    t.classList.add('show');
+    clearTimeout(window._liteToastT); window._liteToastT = setTimeout(function(){ t.classList.remove('show'); }, 5200);
+  }
+  window.teaseUpgrade = teaseUpgrade;
 
   // ----- Round 6: silent background build w/ narration (relay.app-inspired) -----
   var buildToken = 0;
@@ -2825,7 +2848,7 @@
     },
 
     reports: {
-      title: 'Set up franchisee updates', sub: 'Panda · insight docs & reports',
+      title: 'Set up franchisee updates', sub: 'Panda · franchisee updates & reports',
       intro: 'Your numbers are live, so your first update is already drafted. Let’s decide what it covers and where it goes. 🐼',
       steps: [
         { type:'pick', key:'focus', recommend:'Sales & royalty performance',
@@ -3025,8 +3048,8 @@
       done:'📄 On its way — and onboarding kicks off automatically the moment they sign.'
     },
     reports: {
-      title:'Insight docs & reports', sub:'Panda · a few quick questions',
-      outcome:'Your first doc, drafted from live numbers.',
+      title:'Franchisee updates & reports', sub:'Panda · a few quick questions',
+      outcome:'Your first doc, drafted from your royalty & payment data.',
       intro:'Tell me what you want to create first — the rest of the questions tailor themselves to it.',
       eta:'⏱ Runs in ~10 seconds — you sign off before anything sends.',
       delegate:{ role:'ops lead', email:'ops@sweetlanecookies.com' },
